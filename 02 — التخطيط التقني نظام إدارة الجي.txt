@@ -1,0 +1,182 @@
+02 — التخطيط التقني: نظام إدارة الجيم أونلاين
+
+بناءً على تحليل المشروع المعتمد في المرحلة 01
+
+1. ملخص المشروع
+
+نظام ويب لإدارة الجيمات يستهدف السوق المصري، يخدم 3 أدوار (صاحب الجيم، الموظف، العضو)، ويغطي: إدارة الأعضاء، الاشتراكات، المالية، الموظفين، والتنبيهات.
+
+2. معمارية النظام
+
+القرار: Monolith مع Supabase كـ Backend
+
+┌─────────────────────────────────────┐
+│         Frontend (Next.js)          │
+│    React + Tailwind + shadcn/ui     │
+└────────────────┬────────────────────┘
+                 │ HTTPS / REST / Realtime
+┌────────────────▼────────────────────┐
+│            Supabase                 │
+│  ┌──────────┐  ┌─────────────────┐  │
+│  │ Auth     │  │ PostgreSQL DB   │  │
+│  │ (RLS)    │  │ (Row Security)  │  │
+│  └──────────┘  └─────────────────┘  │
+│  ┌──────────┐  ┌─────────────────┐  │
+│  │ Storage  │  │ Edge Functions  │  │
+│  │ (صور)   │  │ (تنبيهات Email) │  │
+│  └──────────┘  └─────────────────┘  │
+└─────────────────────────────────────┘
+
+السبب: المشروع MVP لجيم واحد، Monolith أسرع في التطوير وأبسط في الصيانة، وSupabase يغني عن بناء backend من الصفر.
+
+3. أدوار المستخدمين وصلاحياتهم
+الصلاحية	صاحب الجيم (Owner)	الموظف (Staff)	العضو (Member)
+إدارة الموظفين	✅	❌	❌
+تقارير مالية كاملة	✅	❌	❌
+إضافة/تعديل أعضاء	✅	✅	❌
+إنشاء/تجديد اشتراك	✅	✅	❌
+طباعة إيصال	✅	✅	❌
+عرض بياناته الشخصية	✅	✅	✅
+عرض اشتراكه فقط	✅	✅	✅
+تعديل إعدادات النظام	✅	❌	❌
+إضافة مصاريف	✅	✅	❌
+حذف بيانات	✅	❌	❌
+4. هيكل الصفحات والـ Components
+4-A. صفحات التطبيق
+📁 Pages
+│
+├── 🔐 /auth
+│   ├── /login              — تسجيل الدخول (الكل)
+│   └── /forgot-password    — استعادة كلمة المرور
+│
+├── 👑 /dashboard           — الرئيسية (Owner + Staff)
+│   ├── KPI Cards           — أعضاء نشطين، إيرادات اليوم، منتهيين قريباً
+│   ├── Expiring Soon List  — قائمة الاشتراكات المنتهية خلال 7 أيام
+│   └── Quick Actions       — تسجيل عضو جديد / تجديد سريع
+│
+├── 👥 /members             — إدارة الأعضاء
+│   ├── /members            — قائمة + بحث + فلتر
+│   ├── /members/new        — تسجيل عضو جديد
+│   └── /members/[id]       — ملف العضو الكامل
+│
+├── 🎫 /subscriptions       — إدارة الاشتراكات
+│   ├── /subscriptions      — كل الاشتراكات + فلتر (نشط/منتهي/ملغي)
+│   ├── /subscriptions/new  — اشتراك جديد
+│   └── /subscriptions/[id] — تفاصيل اشتراك + تجديد/إلغاء
+│
+├── 💰 /finance             — المالية (Owner فقط)
+│   ├── /finance            — ملخص إيرادات ومصاريف
+│   ├── /finance/income     — الإيرادات التفصيلية
+│   └── /finance/expenses   — المصاريف
+│
+├── 👨‍💼 /staff              — إدارة الموظفين (Owner فقط)
+│   ├── /staff              — قائمة الموظفين
+│   └── /staff/new          — إضافة موظف
+│
+├── 👤 /member-portal       — بورتال العضو (Member فقط)
+│   └── /my-subscription    — اشتراكي وتاريخ انتهائه
+│
+└── ⚙️ /settings            — الإعدادات (Owner فقط)
+    ├── أسعار الاشتراكات
+    ├── بيانات الجيم
+    └── إعدادات التنبيهات
+4-B. الـ Components الأساسية
+📦 Components
+├── Layout
+│   ├── Sidebar (navigation حسب الدور)
+│   ├── TopBar (اسم المستخدم + logout)
+│   └── ProtectedRoute (حماية الصفحات)
+│
+├── Members
+│   ├── MemberCard
+│   ├── MemberForm (إضافة/تعديل)
+│   ├── MemberSearch
+│   └── MemberTable
+│
+├── Subscriptions
+│   ├── SubscriptionBadge (نشط/منتهي/ملغي)
+│   ├── SubscriptionForm
+│   ├── RenewButton
+│   └── ReceiptPDF
+│
+├── Finance
+│   ├── RevenueChart (شهري)
+│   ├── ExpenseForm
+│   └── FinanceSummaryCard
+│
+└── Shared
+    ├── DataTable (جدول عام قابل لإعادة الاستخدام)
+    ├── ConfirmDialog
+    ├── LoadingSpinner
+    └── NotificationBell
+5. هيكل الـ Backend (Supabase)
+الجداول الأساسية
+📊 Database Tables
+│
+├── profiles          — بيانات المستخدمين (امتداد لـ auth.users)
+│   └── id, full_name, phone, role, avatar_url, created_at
+│
+├── members           — أعضاء الجيم
+│   └── id, name, phone, email, photo_url, national_id, 
+│       join_date, notes, created_by, created_at
+│
+├── subscription_plans — خطط الاشتراك (شهري/ربعي/سنوي)
+│   └── id, name, duration_days, price, description
+│
+├── subscriptions     — اشتراكات الأعضاء
+│   └── id, member_id, plan_id, start_date, end_date,
+│       status(active/expired/cancelled), paid_amount, 
+│       payment_method, created_by, created_at
+│
+├── expenses          — المصاريف
+│   └── id, amount, category, description, date, created_by
+│
+└── notifications_log — سجل التنبيهات المرسلة
+    └── id, member_id, subscription_id, type, sent_at, status
+Supabase Features المستخدمة
+🔐 Auth          — تسجيل دخول بـ Email/Password
+🛡️ RLS Policies  — كل دور يشوف بياناته بس
+⚡ Edge Functions — Cron job يومي لإرسال تنبيهات الانتهاء
+📁 Storage       — صور الأعضاء والموظفين
+📡 Realtime      — تحديث Dashboard لحظياً (اختياري)
+6. الـ Tech Stack المقترح
+الطبقة	التقنية	السبب
+Frontend Framework	Next.js 14 (App Router)	SSR + SEO + سريع
+UI Library	shadcn/ui + Tailwind CSS	مكونات جاهزة + تخصيص سهل
+Language	TypeScript	أمان وتوثيق الكود
+Backend / DB	Supabase (PostgreSQL)	Auth + DB + Storage في مكان واحد
+PDF Generation	react-pdf أو jsPDF	طباعة الإيصالات
+Charts	Recharts	تقارير مالية
+Email Notifications	Resend + Supabase Edge Functions	مجاني للبداية
+Deployment	Vercel (Frontend) + Supabase Cloud	مجاني في البداية
+State Management	Zustand أو TanStack Query	بسيط وكافي
+7. 👉 CLARIFICATION NEEDED
+
+محتاج إجابة على السؤالين دول قبل البناء:
+
+سؤال 1: الجيم ده لجيم واحد بس ولا SaaS لأكتر من جيم؟
+
+لو جيم واحد → الخطة دي تمام كما هي
+لو SaaS → محتاج نضيف gym_id على كل جدول وتعقيد أكتر
+
+سؤال 2: اللغة الأساسية للـ UI عربي ولا إنجليزي؟
+
+ده بيأثر على اتجاه الصفحات (RTL/LTR) من أول يوم
+
+⏸️ توقفت هنا.
+
+الخطة دي جاهزة للمراجعة. بعد ما تجاوب على السؤالين وتوافق، ننتقل لمرحلة البناء.
+
+لجيم واحد بس
+عربي
+
+تمام، سجّلت القرارين:
+
+✅ جيم واحد — لا داعي لـ gym_id أو SaaS complexity
+✅ عربي (RTL) — كل الـ UI من أول يوم بـ dir="rtl"
+
+⏸️ توقفت هنا.
+
+الخطة التقنية مكتملة الآن. عندك أي تعديل على أي حاجة في الخطة؟ (معمارية، صفحات، Tech Stack، صلاحيات...)
+
+لو كل حاجة تمام، قولي "ابدأ البناء" وهنبدأ مرحلة التنفيذ خطوة بخطوة.

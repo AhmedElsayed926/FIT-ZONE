@@ -1,0 +1,948 @@
+حاضر! هعمل كل الـ 21 برومبت مرة واحدة. هقسمهم على ردين بسبب الحجم الكبير — الأول من 0 لـ 10، والتاني من 11 لـ 20.
+
+---
+
+```
+Prompt 0 — Design System
+```
+```
+Design a comprehensive design system for a gym management web application (RTL Arabic interface). This is a professional B2B tool used by gym owners, staff, and members. The tone should be clean, modern, and trustworthy — not flashy or sporty.
+
+COLOR SYSTEM
+Primary: Deep Blue-Gray #1E293B — Sidebar, primary buttons, headings
+Primary Hover: #0F172A
+Secondary: Slate #475569 — Subheadings, labels, secondary buttons
+Accent: Electric Blue #3B82F6 — Active states, links, focus rings, KPI highlights
+Background: #F8FAFC
+Content Card: #FFFFFF
+Border/Divider: #E2E8F0
+
+STATUS COLORS
+Active (نشط): #22C55E Green
+Expiring Soon (≤7 days): #F97316 Orange
+Expired (منتهي): #EF4444 Red
+Cancelled (ملغي): #6B7280 Gray
+Archived (مؤرشف): #94A3B8 Light Gray
+No Subscription: #CBD5E1 Very Light Gray
+
+TYPOGRAPHY
+Font: Cairo (Google Fonts) for all Arabic text
+H1: 28px Bold #1E293B
+H2: 22px SemiBold #1E293B
+H3: 18px SemiBold #1E293B
+Body: 15px Regular #334155
+Small: 13px Regular #64748B
+Label: 13px Medium #475569
+
+SPACING (4px base grid)
+xs:4px / sm:8px / md:16px / lg:24px / xl:32px / 2xl:48px / 3xl:64px
+
+BORDER RADIUS
+Buttons & Inputs: 8px / Cards: 12px / Modals: 16px / Badges: 999px
+
+SHADOWS
+Card: 0 1px 3px rgba(0,0,0,0.08)
+Modal: 0 20px 60px rgba(0,0,0,0.15)
+Dropdown: 0 4px 12px rgba(0,0,0,0.10)
+
+LAYOUT — DESKTOP (RTL)
+Fixed Sidebar: right side, 240px, #1E293B background
+TopBar: fixed top, white, border-bottom
+Content padding: 32px
+
+LAYOUT — MOBILE
+Sidebar replaced by Bottom Navigation Bar (4 tabs)
+TopBar: simplified with hamburger + page title + notification bell
+Content padding: 16px — all cards stack vertically
+
+CORE COMPONENTS
+Primary Button: #3B82F6 bg / white text / 8px radius / 44px height
+Secondary Button: #E2E8F0 border / #334155 text
+Danger Button: #EF4444 bg / white text
+Input: 44px height / 1px #E2E8F0 border / 2px #3B82F6 focus ring
+StatusBadge: pill shape / 12px SemiBold / 10% opacity bg + full color text
+Skeleton: #E2E8F0 shimmer animation
+Toast: bottom-right (bottom-center mobile) / 3s auto-dismiss
+Confirmation Dialog: centered modal / red danger button / secondary cancel
+
+ACCESSIBILITY
+Min contrast ratio 4.5:1 / visible focus indicators / 44x44px touch targets / errors shown with icon + text not color alone
+```
+
+---
+
+```
+Prompt 1 — /login (تسجيل الدخول)
+```
+```
+Design the Login page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow all users (Owner / Staff / Member) to sign in with Email + Password and be redirected to their role-specific page.
+
+LAYOUT
+Desktop: Centered card (480px wide) on a #F8FAFC full-page background. Card has white background, 12px radius, subtle shadow. Logo + gym name centered at top of card.
+Mobile: Full-screen layout, no card container. Elements stack vertically with 16px side padding. Logo smaller.
+
+ELEMENTS ORDER (top to bottom inside card)
+1. Logo + System name (centered)
+2. H2 title: "تسجيل الدخول"
+3. ErrorAlert — red alert box (hidden by default, shown on error)
+4. Email input field — label: "البريد الإلكتروني"
+5. Password input field — label: "كلمة المرور" — with show/hide toggle icon on left side (RTL)
+6. "تذكرني" Checkbox — inline with small label
+7. Primary button full-width: "دخول"
+8. Centered text link: "نسيت كلمة المرور؟"
+
+STATES TO DESIGN
+Default: Empty form, all fields ready
+Loading: Button shows centered Spinner, fields disabled, button text hidden
+Error – wrong credentials: ErrorAlert appears above form "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+Error – 3 failed attempts: ErrorAlert + "نسيت كلمة المرور؟" link becomes prominent (larger, bold, accent color)
+Success: No visible state — immediate redirect
+
+VALIDATION INDICATORS
+Email: show inline error below field if format invalid
+Password: show inline error if less than 6 characters
+
+CONTRAST & ACCESSIBILITY
+Ensure all text meets 4.5:1 contrast on white card background. Error messages use red icon + text. Focus ring visible on all inputs and button.
+```
+
+---
+
+```
+Prompt 2 — /forgot-password (نسيت كلمة المرور)
+```
+```
+Design the Forgot Password page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow users to request a password reset link sent to their email.
+
+LAYOUT
+Desktop: Centered card (480px wide) on #F8FAFC background. Same card style as Login page for visual consistency.
+Mobile: Full-screen, no card. Elements stack vertically with 16px padding.
+
+ELEMENTS ORDER (top to bottom)
+1. Back link top-right (RTL): "→ رجوع لتسجيل الدخول" in accent color
+2. H2 title: "استعادة كلمة المرور"
+3. Descriptive text (body size, secondary color): "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة تعيين كلمة المرور"
+4. Email input field — label: "البريد الإلكتروني"
+5. Primary button full-width: "إرسال رابط الاسترداد"
+6. SuccessAlert (hidden by default): green alert "تم الإرسال! راجع بريدك الإلكتروني" — replaces the form when shown
+
+STATES TO DESIGN
+Default: Empty form ready
+Loading: Button shows Spinner, field disabled
+Success: Form disappears, SuccessAlert shown in full card area with email icon
+Error – email not found: Inline error below field "هذا البريد غير مسجل في النظام"
+
+CONTRAST & ACCESSIBILITY
+Back link must be clearly tappable on mobile (min 44px touch area). Success state must not rely only on color.
+```
+
+---
+
+```
+Prompt 3 — /reset-password (تعيين كلمة مرور جديدة)
+```
+```
+Design the Reset Password page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow users who arrived via email reset link to set a new password.
+
+LAYOUT
+Desktop: Centered card (480px wide) on #F8FAFC background.
+Mobile: Full-screen, elements stack with 16px padding.
+
+ELEMENTS ORDER (top to bottom)
+1. H2 title: "تعيين كلمة مرور جديدة"
+2. ErrorAlert (shown INSTEAD of form if token is expired): "رابط الاسترداد منتهي الصلاحية" + text link "اطلب رابطاً جديداً"
+3. New password input — label: "كلمة المرور الجديدة" — with show/hide toggle
+4. Confirm password input — label: "تأكيد كلمة المرور" — with show/hide toggle
+5. Password strength hint text below first field (small, secondary color)
+6. Primary button full-width: "حفظ كلمة المرور الجديدة"
+7. SuccessAlert: "تم تغيير كلمة المرور بنجاح — سيتم توجيهك لتسجيل الدخول"
+
+STATES TO DESIGN
+Default: Empty form ready
+Expired token: Show only ErrorAlert, hide entire form
+Passwords don't match: Inline error below confirm field "كلمتا المرور غير متطابقتين"
+Loading: Button Spinner
+Success: SuccessAlert with countdown "3..." replacing the form
+
+VALIDATION INDICATORS
+New password: min 8 chars, one uppercase, one number — show requirements as checklist below field
+Confirm: must match exactly
+
+CONTRAST & ACCESSIBILITY
+Error states use icon + text. Success state visible without color dependency.
+```
+
+---
+
+```
+Prompt 4 — /dashboard (الداشبورد الرئيسي)
+```
+```
+Design the main Dashboard page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Give Owner and Staff an instant overview of the gym's status: active members, today's revenue, expiring subscriptions, and quick actions.
+
+LAYOUT — DESKTOP
+Fixed Sidebar (right, 240px, #1E293B): Logo at top + navigation links (Dashboard / Members / Subscriptions / Finance / Staff / Settings) with active state highlight in accent blue. Each link has an icon + Arabic label.
+Fixed TopBar (top, white): Page title right-aligned + Notification Bell + User name + role badge + Logout button — all left-aligned (RTL).
+Content area: left of sidebar, top padding below TopBar, 32px all-around padding, #F8FAFC background.
+
+LAYOUT — MOBILE
+No sidebar. Bottom Navigation Bar with 4 tabs: الرئيسية / الأعضاء / الاشتراكات / المزيد
+TopBar: Page title + Notification Bell only. 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. Section: Quick Actions row — two buttons side by side: "➕ عضو جديد" (primary) and "➕ اشتراك جديد" (secondary)
+2. Section: KPI Cards — 3 cards in one row (desktop) / stacked vertically (mobile)
+   Card 1: "الأعضاء النشطون" — large number + icon — entire card is clickable → /members?filter=active
+   Card 2: "إيرادات اليوم" — large number in EGP + icon — clickable → /finance?date=today — HIDDEN for Staff role (show empty placeholder or nothing)
+   Card 3: "ينتهون خلال 7 أيام" — large number + warning icon — orange accent — clickable → /subscriptions?filter=expiring
+3. Section: "الاشتراكات المنتهية قريباً" — table with columns: اسم العضو / الخطة / تاريخ الانتهاء / زر "تجديد سريع"
+   Each row: member avatar + name / plan badge / date / primary small button
+
+STATES TO DESIGN
+Loading: Skeleton cards for KPIs + skeleton rows for table
+Empty – no members: KPI cards show zeros + empty state message "ابدأ بإضافة أعضاء" with CTA button
+Empty – no expiring: Table shows "✅ لا توجد اشتراكات منتهية قريباً"
+Error: Full-page inline error message + "إعادة المحاولة" button
+
+PERMISSIONS VISUAL
+Staff view: KPI revenue card is hidden/replaced with a locked placeholder — do not show revenue data
+
+CONTRAST & ACCESSIBILITY
+KPI numbers must be large and high-contrast. Table rows must have sufficient row height (min 52px) for touch on mobile.
+```
+
+---
+
+```
+Prompt 5 — /members (قائمة الأعضاء)
+```
+```
+Design the Members List page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Display all gym members with search, filter by subscription status, and access to each member's profile.
+
+LAYOUT — DESKTOP
+Full content area with sidebar and topbar from Design System. Standard page layout.
+LAYOUT — MOBILE
+Members table becomes a card list — each member in a stacked card instead of table row.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader row: H2 title "الأعضاء" on right + Primary button "➕ إضافة عضو" on left
+2. SearchBar: full-width, placeholder "ابحث بالاسم أو رقم الهاتف..." with search icon
+3. FilterTabs: horizontal tabs below search — "الكل / نشط / منتهي / ملغي / مؤرشف" — active tab has accent underline or filled style
+4. MembersTable (desktop) / MemberCards (mobile):
+   Columns: صورة + الاسم / رقم الهاتف / حالة الاشتراك (StatusBadge) / تاريخ الانتهاء
+   Each row is clickable (hover state) → /members/[id]
+5. Pagination: centered below table — prev/next + page numbers
+
+STATES TO DESIGN
+Loading: 5 skeleton rows with shimmer
+Empty – no members yet: Centered empty state illustration + "لا يوجد أعضاء بعد" + "إضافة أول عضو" button
+Empty – search no results: "لا توجد نتائج لـ [كلمة البحث]" with clear search suggestion
+Error: Error message + retry button
+
+StatusBadge colors per Design System: نشط=green / منتهي=red / ملغي=gray / بدون اشتراك=light gray
+
+MOBILE CARD LAYOUT (instead of table row)
+Each card: avatar + name (bold) + phone / StatusBadge + expiry date / chevron icon indicating tappable
+
+CONTRAST & ACCESSIBILITY
+FilterTabs active state must have sufficient contrast. Row hover state visible. Touch targets min 44px.
+```
+
+---
+
+```
+Prompt 6 — /members/new (إضافة عضو جديد)
+```
+```
+Design the Add New Member page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Register a new member's data with an option to immediately create a subscription.
+
+LAYOUT — DESKTOP
+Standard content area. Form in a centered white card (max 640px wide).
+LAYOUT — MOBILE
+Full-width form, no card container, 16px padding, smooth scroll.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: back arrow link "← رجوع" + H2 "عضو جديد"
+2. AvatarUpload: centered circular avatar placeholder (96px) with camera icon overlay + "رفع صورة" label below — optional field
+3. MemberForm fields (each with label above):
+   — الاسم الكامل * (required)
+   — رقم الهاتف * (required)
+   — البريد الإلكتروني (optional)
+   — الرقم القومي (optional)
+   — ملاحظات — textarea (optional)
+4. Primary button full-width: "حفظ العضو"
+
+POST-SAVE — SuccessModal
+After successful save, show centered Modal:
+   Title: "تم إضافة العضو بنجاح ✅"
+   Body: "هل تريد إنشاء اشتراك الآن؟"
+   Two buttons: "نعم، إنشاء اشتراك" (primary) / "لا، لاحقاً" (secondary)
+
+STATES TO DESIGN
+Default: Empty form
+Loading: Save button shows Spinner, all fields disabled
+Error – duplicate phone: Inline error below phone field "رقم الهاتف هذا مسجل بالفعل"
+Success: SuccessModal appears over dimmed page
+
+VALIDATION INDICATORS
+Required fields: show asterisk in label. Inline error text below field on blur.
+
+CONTRAST & ACCESSIBILITY
+Avatar upload area must have visible border/dashed outline. Modal overlay must dim background sufficiently (50% black overlay).
+```
+
+---
+
+```
+Prompt 7 — /members/[id] (ملف العضو)
+```
+```
+Design the Member Profile page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Display the complete member profile: personal data, current subscription status, and subscription history. Hub for all member-related actions.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar layout. Content split into two columns: left column (wider, 65%) for subscription info / right column (35%) for member personal card.
+LAYOUT — MOBILE
+Single column. Profile card on top, subscription info below.
+
+CONTENT ELEMENTS
+
+Profile Card (right column desktop / top mobile):
+— Member avatar (80px circle)
+— Member full name (H2)
+— Phone number
+— Email (if exists)
+— National ID (if exists)
+— Notes (if exists)
+— Two action buttons: "✏️ تعديل البيانات" (secondary) / "🗄️ أرشفة العضو" (danger outlined)
+
+Subscription Section (left column desktop / below mobile):
+— Section title: "الاشتراك الحالي"
+— ActiveSubscriptionCard:
+     Plan name + StatusBadge (colored per status)
+     Start date / End date
+     Days remaining (large number, colored per urgency)
+     DaysProgressBar: horizontal progress bar — green when healthy, orange ≤7 days, red when expired
+— Action buttons row: "تجديد" (primary) / "إلغاء الاشتراك" (danger outlined)
+— If no active subscription: EmptyState "لا يوجد اشتراك نشط" + "إنشاء اشتراك" button
+
+Subscription History Section (below, full width):
+— Section title: "سجل الاشتراكات"
+— Table: الخطة / تاريخ البداية / تاريخ الانتهاء / المبلغ / الحالة
+
+STATES TO DESIGN
+Loading: Skeleton for profile card + skeleton for subscription card
+Archive confirmation: Confirmation Dialog "سيتم أرشفة العضو وليس حذفه. هل تريد المتابعة؟"
+Cancel subscription: Confirmation Dialog "هل أنت متأكد من إلغاء الاشتراك؟ لا يمكن التراجع" with red confirm button
+
+CONTRAST & ACCESSIBILITY
+Days remaining number must be large and high-contrast. Progress bar must have text label alongside color. Action buttons clearly separated visually.
+```
+
+---
+
+```
+Prompt 8 — /members/[id]/edit (تعديل بيانات العضو)
+```
+```
+Design the Edit Member page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow editing a member's personal information.
+
+LAYOUT — DESKTOP
+Form in centered white card (max 640px wide).
+LAYOUT — MOBILE
+Full-width form, 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع لملف العضو" + H2 "تعديل بيانات العضو"
+2. AvatarUpload: current member photo (96px circle) with edit overlay icon — click to change
+3. MemberForm pre-filled with current data:
+   — الاسم الكامل *
+   — رقم الهاتف *
+   — البريد الإلكتروني
+   — الرقم القومي
+   — ملاحظات (textarea)
+4. Action buttons row:
+   — Primary: "حفظ التعديلات" (disabled until any change is made)
+   — Secondary: "إلغاء" (returns to member profile without saving)
+
+STATES TO DESIGN
+Default: Form loaded with current member data — Save button disabled
+Dirty (changed): Save button becomes active (accent color)
+Loading: Save button Spinner, fields disabled
+Success: Toast "تم حفظ التعديلات ✅" + redirect to /members/[id]
+Error – duplicate phone: Inline error below phone field
+
+CONTRAST & ACCESSIBILITY
+Disabled Save button must look clearly inactive (low opacity). All fields pre-filled and easily editable.
+```
+
+---
+
+```
+Prompt 9 — /subscriptions (قائمة الاشتراكات)
+```
+```
+Design the Subscriptions List page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Display all gym subscriptions with filtering by status and access to each subscription's details.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar. Full-width table in content area.
+LAYOUT — MOBILE
+Table becomes stacked cards — one card per subscription.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "الاشتراكات" + Primary button "➕ اشتراك جديد"
+2. FilterTabs: "الكل / نشط / منتهي / ملغي / ينتهي قريباً"
+3. SubscriptionsTable:
+   Columns: اسم العضو (with avatar) / الخطة / تاريخ البداية / تاريخ الانتهاء / المبلغ / الحالة (StatusBadge)
+   Each row clickable → /subscriptions/[id]
+4. Pagination: centered below table
+
+STATES TO DESIGN
+Loading: Skeleton rows
+Empty – no subscriptions: EmptyState "لا توجد اشتراكات بعد" + CTA
+Empty – filter no results: "لا توجد اشتراكات بهذه الحالة"
+"ينتهي قريباً" filter: rows highlighted with subtle orange left-border
+
+MOBILE CARD LAYOUT
+Each card: member name + avatar / plan badge + status badge / dates / amount
+
+CONTRAST & ACCESSIBILITY
+StatusBadge must be readable at small size. Row hover state on desktop. Sufficient row height 52px min.
+```
+
+---
+
+```
+Prompt 10 — /subscriptions/new (اشتراك جديد)
+```
+```
+Design the New Subscription page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Create a new subscription for an existing member by selecting the member, plan, dates, amount, and payment method.
+
+LAYOUT — DESKTOP
+Form in centered white card (max 640px wide).
+LAYOUT — MOBILE
+Full-width form, 16px padding, smooth vertical scroll.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع" + H2 "اشتراك جديد"
+2. SubscriptionForm fields:
+   — Member selector: searchable dropdown "اختر العضو" with member avatar + name in options *
+   — Plan selector: dropdown showing plan name + duration + price *
+   — Start date: date picker — defaults to today *
+   — End date: read-only calculated field "يُحسب تلقائياً" (shown as grayed input with calculated value)
+   — Amount paid: number input in EGP *
+   — Payment method: segmented control or radio buttons — "كاش / فوري / انستاباي" *
+3. Primary button full-width: "حفظ الاشتراك"
+
+POST-SAVE — Confirmation Dialog (before final save)
+Centered modal showing summary:
+   "اشتراك لـ [اسم العضو]"
+   "الخطة: [اسم الخطة]"
+   "من [تاريخ البداية] إلى [تاريخ الانتهاء]"
+   "المبلغ: [x] جنيه"
+   Two buttons: "تأكيد الحفظ" (primary) / "رجوع للتعديل" (secondary)
+
+POST-CONFIRM — Receipt Options
+After confirmation, show:
+   "✅ تم إنشاء الاشتراك بنجاح"
+   Two buttons: "🖨️ طباعة الإيصال" / "تخطي"
+
+STATES TO DESIGN
+Default: Empty form
+Member selected: avatar shown in selector
+Plan selected: end date auto-calculated and displayed
+Loading: Button Spinner
+Confirmation Dialog: modal with summary (design this dialog carefully)
+Receipt step: success state with print option
+
+VALIDATION INDICATORS
+Required fields marked with asterisk. Inline errors on blur.
+
+CONTRAST & ACCESSIBILITY
+Calculated end date field must be visually distinct from editable fields (gray background). Payment method options must have clear selected state.
+```
+
+---
+
+هكمل من Prompt 11 لـ 20 في الرد الجاي فوراً.
+
+---
+
+```
+Prompt 11 — /subscriptions/[id] (تفاصيل الاشتراك)
+```
+```
+Design the Subscription Details page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Display full details of a single subscription with options to renew or cancel.
+
+LAYOUT — DESKTOP
+Centered white card (max 720px) in content area.
+LAYOUT — MOBILE
+Full-width card, 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع للاشتراكات" + H2 "تفاصيل الاشتراك"
+2. SubscriptionCard:
+   — Member name + avatar (large, 64px)
+   — StatusBadge (large, prominent)
+   — Plan name (H3)
+   — Info grid (2 columns):
+        تاريخ البداية / تاريخ الانتهاء
+        المدة / الأيام المتبقية
+        المبلغ المدفوع / طريقة الدفع
+   — DaysProgressBar (full width, colored by urgency)
+3. Action buttons row:
+   — "تجديد الاشتراك" (primary) — visible if active or expired
+   — "إلغاء الاشتراك" (danger outlined) — visible if active only
+
+RENEWAL FLOW (triggered by "تجديد" button)
+Show inline section or modal with:
+   — Plan selector (defaults to same plan)
+   — New start date (defaults to day after current end)
+   — Amount + payment method
+   — "تأكيد التجديد" button
+   — Confirmation dialog before final save
+
+CANCELLATION FLOW
+Confirmation Dialog:
+   "هل أنت متأكد من إلغاء اشتراك [اسم العضو]؟ لا يمكن التراجع"
+   Red confirm button "نعم، إلغاء" / secondary cancel "لا، رجوع"
+
+STATES TO DESIGN
+Active subscription: full actions visible
+Expired subscription: show "تجديد" only, no cancel
+Cancelled subscription: no action buttons — show cancelled badge prominently
+Loading: skeleton card
+
+CONTRAST & ACCESSIBILITY
+Danger actions must be clearly styled as destructive. Progress bar must have text alongside. Info grid must be scannable.
+```
+
+---
+
+```
+Prompt 12 — /finance (الملخص المالي)
+```
+```
+Design the Finance Summary page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Give the Owner a clear financial overview: total income, total expenses, and net profit — with time-based filtering.
+
+PERMISSIONS: Owner only. Staff cannot access this page.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar. Content in full-width area with cards and sections.
+LAYOUT — MOBILE
+All cards stack vertically. Chart scales down. 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "التقارير المالية"
+2. TimePeriodFilter: segmented control or tab row — "اليوم / هذا الشهر / هذه السنة / مخصص"
+   If "مخصص": show date range picker (from/to)
+3. Summary KPI Cards row (3 cards):
+   — "إجمالي الإيرادات" — green accent — large EGP number
+   — "إجمالي المصاريف" — red accent — large EGP number
+   — "صافي الربح" — blue accent — large EGP number (income - expenses)
+4. Revenue Chart: bar chart or line chart showing income over selected period
+5. Quick navigation cards or buttons:
+   — "تفاصيل الإيرادات ←" → /finance/income
+   — "تفاصيل المصاريف ←" → /finance/expenses
+
+STATES TO DESIGN
+Loading: Skeleton KPI cards + skeleton chart
+Empty period (no data): KPI cards show zeros + "لا توجد بيانات لهذه الفترة" below chart
+Net profit negative: صافي الربح card shown in red
+
+CONTRAST & ACCESSIBILITY
+Financial numbers must be large and clear. Chart must have text labels not just colors. KPI cards must have sufficient internal padding. Net profit color must not be the only indicator of positive/negative.
+```
+
+---
+
+```
+Prompt 13 — /finance/income (الإيرادات)
+```
+```
+Design the Income Details page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Show detailed list of all income entries (from subscriptions) with time filtering.
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar. Full-width table in content area.
+LAYOUT — MOBILE
+Table becomes stacked cards.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع للمالية" + H2 "الإيرادات"
+2. TimePeriodFilter: "اليوم / هذا الشهر / هذه السنة / مخصص"
+3. Summary bar: total income for selected period — "إجمالي الإيرادات: [x] جنيه" — right aligned, green color
+4. IncomeTable:
+   Columns: اسم العضو / الخطة / المبلغ / طريقة الدفع / التاريخ
+   Rows sorted by date descending
+5. Pagination
+
+STATES TO DESIGN
+Loading: Skeleton rows
+Empty: "لا توجد إيرادات في هذه الفترة"
+Error: error message + retry
+
+MOBILE CARD LAYOUT
+Each card: member name / plan + payment method / amount (large) / date
+
+CONTRAST & ACCESSIBILITY
+Income amounts should be visually prominent (SemiBold, green). Table alternating row colors for readability (very subtle, not distracting).
+```
+
+---
+
+```
+Prompt 14 — /finance/expenses (المصاريف)
+```
+```
+Design the Expenses page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Show all expense entries and allow adding new expenses.
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar. Full-width content area with table and add expense action.
+LAYOUT — MOBILE
+Table becomes cards. Add expense button stays fixed at bottom (floating action button style).
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع للمالية" + H2 "المصاريف" + Primary button "➕ إضافة مصروف"
+2. TimePeriodFilter: "اليوم / هذا الشهر / هذه السنة / مخصص"
+3. Summary bar: "إجمالي المصاريف: [x] جنيه" — right aligned, red color
+4. ExpensesTable:
+   Columns: التصنيف / المبلغ / التاريخ / ملاحظة / (no actions per row)
+   Category shown as colored tag/badge
+
+ADD EXPENSE — Modal (triggered by button)
+Fields:
+   — المبلغ * — number input (EGP)
+   — التصنيف * — dropdown: إيجار / رواتب / صيانة / معدات / كهرباء / أخرى
+   — التاريخ * — date picker (defaults today)
+   — ملاحظة — textarea (optional)
+Modal actions: "حفظ المصروف" (primary) / "إلغاء" (secondary)
+
+STATES TO DESIGN
+Loading: Skeleton rows
+Empty: "لا توجد مصاريف مسجلة"
+Modal open: dimmed background + centered modal
+Modal loading: Spinner on save button
+Success: Toast "تم إضافة المصروف ✅" + table updates
+
+CONTRAST & ACCESSIBILITY
+Modal overlay must be 50% dark. Category tags must be readable. Amount in red to indicate expense.
+```
+
+---
+
+```
+Prompt 15 — /staff (قائمة الموظفين)
+```
+```
+Design the Staff List page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Display all staff members working at the gym with ability to add new staff or remove existing ones.
+
+PERMISSIONS: Owner only. Staff cannot access this page.
+
+LAYOUT — DESKTOP
+Standard sidebar + topbar. Full-width table in content area.
+LAYOUT — MOBILE
+Table becomes stacked cards. 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "الموظفون" + Primary button "➕ إضافة موظف"
+2. StaffTable:
+   Columns: الاسم / البريد الإلكتروني / رقم الهاتف / الدور (Badge: "موظف") / تاريخ الإضافة / زر "حذف"
+   Delete button: small danger outlined button per row
+
+DELETE FLOW
+DeleteConfirmDialog on delete button click:
+   "هل أنت متأكد من حذف [اسم الموظف]؟ لا يمكن التراجع"
+   Red confirm "نعم، حذف" / secondary "إلغاء"
+
+STATES TO DESIGN
+Loading: Skeleton rows
+Empty: "لا يوجد موظفون مضافون بعد" + CTA "إضافة أول موظف"
+Delete confirmation dialog: modal
+
+MOBILE CARD LAYOUT
+Each card: name (bold) + role badge / email + phone / date added / delete button
+
+CONTRAST & ACCESSIBILITY
+Delete button must be clearly danger-styled but not overly dominant. Confirmation dialog must make destructive action obvious.
+```
+
+---
+
+```
+Prompt 16 — /staff/new (إضافة موظف)
+```
+```
+Design the Add Staff page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Add a new staff member and send them an email invitation to complete their registration.
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Form in centered white card (max 560px).
+LAYOUT — MOBILE
+Full-width form, 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: "← رجوع للموظفين" + H2 "إضافة موظف جديد"
+2. Info banner (light blue): "سيتم إرسال دعوة تسجيل على البريد الإلكتروني المدخل"
+3. StaffForm fields:
+   — الاسم الكامل * 
+   — البريد الإلكتروني *
+   — رقم الهاتف *
+4. Primary button full-width: "إرسال الدعوة"
+
+STATES TO DESIGN
+Default: Empty form
+Loading: Button Spinner, fields disabled
+Success: SuccessAlert below form "✅ تم إرسال الدعوة إلى [email]" — button becomes disabled
+Error – duplicate email: Inline error "هذا البريد الإلكتروني مسجل بالفعل في النظام"
+
+CONTRAST & ACCESSIBILITY
+Info banner must be clearly informational (not an error). Success state clearly visible. All validation inline below fields.
+```
+
+---
+
+```
+Prompt 17 — /settings (إعدادات الجيم)
+```
+```
+Design the Gym Settings page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow the Owner to edit the gym's basic information that appears in receipts and throughout the system.
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Settings page with left sidebar sub-navigation (within settings): الجيم / الخطط / التنبيهات
+Form in centered white card (max 640px).
+LAYOUT — MOBILE
+Sub-navigation becomes horizontal tabs at top. Full-width form, 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "الإعدادات"
+2. Settings sub-navigation: tabs or sidebar links — "بيانات الجيم (active) / خطط الاشتراك / التنبيهات"
+3. LogoUpload: current gym logo (120px square with rounded corners) + "تغيير الشعار" button below
+4. GymInfoForm fields:
+   — اسم الجيم *
+   — رقم التواصل *
+   — العنوان (optional)
+   — البريد الإلكتروني للتواصل (optional)
+5. Primary button: "حفظ التعديلات" — disabled until any change made
+
+STATES TO DESIGN
+Loading: form pre-filled with current data
+Dirty (any change): save button becomes active
+Logo upload in progress: loading spinner over logo area
+Success: Toast "✅ تم حفظ الإعدادات"
+
+CONTRAST & ACCESSIBILITY
+Settings sub-navigation active state clearly distinguishable. Logo upload area must have dashed border indicating uploadable area.
+```
+
+---
+
+```
+Prompt 18 — /settings/plans (خطط الاشتراك)
+```
+```
+Design the Subscription Plans management page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Create and edit subscription plans available in the system (monthly, quarterly, annual, etc.).
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Same settings layout with sub-navigation as Prompt 17. PlansTable in content area.
+LAYOUT — MOBILE
+Sub-navigation as horizontal tabs. Table becomes plan cards. Floating add button.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "الإعدادات" + Settings sub-navigation (خطط الاشتراك active)
+2. Section header row: "خطط الاشتراك" + "➕ خطة جديدة" button (primary, smaller size)
+3. PlansTable:
+   Columns: اسم الخطة / المدة / السعر / الوصف / زر "تعديل"
+   Duration shown as "X يوم" or "X شهر"
+   Price shown in EGP
+
+PLAN MODAL (add or edit — triggered by buttons)
+Centered modal, title changes: "خطة جديدة" or "تعديل الخطة"
+Fields:
+   — اسم الخطة * — text input
+   — المدة (بالأيام) * — number input with helper text "مثال: 30 للشهري، 90 للربعي"
+   — السعر * — number input (EGP)
+   — وصف — textarea (optional)
+Modal actions: "حفظ" (primary) / "إلغاء" (secondary)
+
+STATES TO DESIGN
+Loading: skeleton table rows
+Empty: "لا توجد خطط بعد — أضف أول خطة" with CTA
+Modal open (add): empty form
+Modal open (edit): form pre-filled with plan data
+Success: Toast "✅ تم حفظ الخطة" + table updates
+
+CONTRAST & ACCESSIBILITY
+Edit buttons per row must be compact but tappable. Modal fields clearly labeled. Price field must clearly indicate EGP currency.
+```
+
+---
+
+```
+Prompt 19 — /settings/notifications (إعدادات التنبيهات)
+```
+```
+Design the Notifications Settings page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow Owner to configure when automatic subscription expiry notifications are sent to members.
+
+PERMISSIONS: Owner only.
+
+LAYOUT — DESKTOP
+Same settings layout with sub-navigation as Prompt 17. Simple form in content area.
+LAYOUT — MOBILE
+Horizontal tabs for sub-nav. Full-width form, 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. PageHeader: H2 "الإعدادات" + Settings sub-navigation (التنبيهات active)
+2. Section title: "إعدادات التنبيهات التلقائية"
+3. Master Toggle row:
+   — Label right: "تفعيل التنبيهات التلقائية"
+   — Description below label: "إرسال إيميل تلقائي للأعضاء قبل انتهاء اشتراكهم"
+   — Toggle switch left (RTL)
+4. Settings section (disabled/grayed when toggle is OFF):
+   — Section: "إرسال تنبيه قبل:"
+   — Two toggle rows with number inputs or checkboxes:
+        ☑ 7 أيام من الانتهاء
+        ☑ 3 أيام من الانتهاء
+   — Custom days input: "أضف تنبيه مخصص" + number input + "يوم" label
+5. Primary button: "حفظ الإعدادات"
+
+STATES TO DESIGN
+Toggle ON: all settings fully visible and active
+Toggle OFF: settings section visually disabled (50% opacity + not interactive)
+Dirty: save button active
+Success: Toast "✅ تم حفظ إعدادات التنبيهات"
+
+CONTRAST & ACCESSIBILITY
+Toggle must have clear ON/OFF visual state beyond just color. Disabled settings must look clearly inactive. Save button must be disabled when no changes made.
+```
+
+---
+
+```
+Prompt 20 — /my-subscription (بورتال العضو)
+```
+```
+Design the Member Portal page for a gym management system. Arabic RTL interface. Build on the Design System from Prompt 0.
+
+PAGE GOAL
+Allow gym members to view their current subscription status and history. This is the ONLY page members can access.
+
+SPECIAL LAYOUT NOTE
+No Sidebar. Simplified TopBar only: gym logo (right, RTL) + member name + Logout button (left).
+This page is mobile-first — most members will access it from their phones.
+
+LAYOUT — DESKTOP
+Centered content (max 720px), white card, generous padding. Two tabs visible.
+LAYOUT — MOBILE
+Full-screen. Top bar + content. Bottom has no navigation (member only sees one page). 16px padding.
+
+CONTENT ELEMENTS ORDER
+1. TopBar: Gym logo + name (right) / Member name + Logout button (left)
+2. MemberProfileCard:
+   — Avatar (80px circle) + member name (H2) + phone number
+   — Card style: white, subtle shadow, rounded
+3. SubscriptionHistoryTabs: two tabs — "اشتراكي الحالي" (default active) / "اشتراكاتي السابقة"
+
+TAB 1 — اشتراكي الحالي:
+4a. ActiveSubscriptionCard:
+    — Plan name (H3) + StatusBadge (large, prominent)
+    — Start date / End date — in a clean info grid
+    — Days remaining: very large number (48px+) colored by status
+    — DaysProgressBar: full width horizontal bar
+         Green: >7 days remaining
+         Orange: ≤7 days remaining
+         Red: expired/0 days
+4b. RenewalAlert (shown only if expired or cancelled):
+    — Alert box with warning icon
+    — Text: "انتهى اشتراكك — تواصل مع الاستقبال للتجديد"
+    — Gym phone number displayed prominently with phone icon
+4c. If no subscription at all:
+    — EmptyState: "لا يوجد اشتراك نشط — تواصل مع الاستقبال"
+
+TAB 2 — اشتراكاتي السابقة:
+5. PastSubscriptionsTable / Cards (mobile):
+   Columns: الخطة / من / إلى / المبلغ / الحالة
+   Each row expandable to show: طريقة الدفع + تفاصيل إضافية
+
+STATES TO DESIGN
+Loading: Skeleton profile card + skeleton subscription card
+Active subscription (healthy): green progress bar + days remaining in green
+Expiring soon (≤7 days): orange badge + orange bar + warning RenewalAlert starting to show
+Expired: red badge + red bar + full RenewalAlert with phone number
+Cancelled: gray badge + RenewalAlert
+No subscription: empty state message
+No past subscriptions (tab 2): "لا توجد اشتراكات سابقة"
+
+CONTRAST & ACCESSIBILITY
+Days remaining number must be extremely large and readable on mobile. Progress bar must have text label alongside. RenewalAlert phone number must be tappable (tel: link style) on mobile. This page must be flawlessly readable on a 375px wide screen.
+```
+
+---
+
+✅ **اكتملت كل الـ 21 برومبت** (Prompt 0 → Prompt 20)
+
+كل برومبت مستقل وجاهز للصق في Stitch مباشرةً. ابدأ بـ Prompt 0 دايماً وبعدين الباقين بالترتيب.

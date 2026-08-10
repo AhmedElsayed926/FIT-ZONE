@@ -1,0 +1,1097 @@
+03 — UX Specification: نظام إدارة الجيم
+
+الصفحات بترتيب الـ Sitemap المعتمد — هنبدأ بالـ Public Pages أولاً
+
+🔓 PUBLIC PAGES
+📄 1. صفحة تسجيل الدخول — /login
+
+1. الهدف من الصفحة
+تسمح لكل المستخدمين (Owner / Staff / Member) بالدخول للنظام عن طريق Email وكلمة مرور، وتوجيههم تلقائياً لصفحتهم المناسبة حسب دورهم.
+
+2. المستخدم المستهدف
+الكل — Owner / Staff / Member
+
+3. الـ Components
+
+Component	الوظيفة
+Logo + اسم الجيم	هوية النظام أعلى الصفحة
+LoginForm	حاوي الفورم كله
+EmailInput	حقل إدخال الإيميل
+PasswordInput	حقل كلمة المرور مع زر إظهار/إخفاء
+RememberMe Checkbox	تذكرني (اختياري)
+LoginButton	زر تسجيل الدخول
+ForgotPasswordLink	رابط "نسيت كلمة المرور؟"
+ErrorAlert	رسالة خطأ تظهر عند فشل الدخول
+
+4. ترتيب العناصر (من أعلى لأسفل)
+
+1. Logo + اسم النظام (وسط الصفحة)
+2. عنوان "تسجيل الدخول"
+3. ErrorAlert (تظهر فقط عند الخطأ)
+4. حقل البريد الإلكتروني
+5. حقل كلمة المرور (مع أيقونة إظهار/إخفاء)
+6. "تذكرني" Checkbox
+7. زر "دخول"
+8. رابط "نسيت كلمة المرور؟"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم فاضي جاهز للإدخال
+Loading	الزر يتحول لـ Spinner بعد الضغط، الحقول تتعطل
+Error — بيانات غلط	ErrorAlert تظهر فوق الفورم "البريد أو كلمة المرور غلط"
+Error — 3 محاولات	ErrorAlert + رابط "نسيت كلمة المرور؟" يظهر بشكل بارز
+Success	redirect فوري حسب الدور
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+ضغط "دخول"	التحقق من البيانات مع Supabase	Redirect حسب الدور
+ضغط "نسيت كلمة المرور؟"	الانتقال لصفحة الاسترداد	/forgot-password
+
+7. الـ Validation
+
+الحقل	القاعدة
+البريد الإلكتروني	Required — تنسيق Email صحيح
+كلمة المرور	Required — 6 أحرف على الأقل
+
+8. الـ Permissions
+
+الصفحة عامة بدون تسجيل دخول
+لو المستخدم مسجل دخوله بالفعل → redirect تلقائي للـ Dashboard
+
+✅ تم توصيف صفحة تسجيل الدخول /login
+
+📄 2. صفحة نسيت كلمة المرور — /forgot-password
+
+1. الهدف من الصفحة
+تمكّن المستخدم من استعادة حسابه عن طريق إرسال رابط Reset على إيميله.
+
+2. المستخدم المستهدف
+الكل — Owner / Staff / Member
+
+3. الـ Components
+
+Component	الوظيفة
+BackLink	رابط "رجوع لتسجيل الدخول"
+PageTitle	عنوان الصفحة
+DescriptionText	شرح مختصر للخطوات
+EmailInput	حقل إدخال الإيميل
+SendButton	زر "إرسال رابط الاسترداد"
+SuccessAlert	رسالة نجاح بعد الإرسال
+
+4. ترتيب العناصر
+
+1. رابط "→ رجوع لتسجيل الدخول"
+2. عنوان "استعادة كلمة المرور"
+3. نص توضيحي: "أدخل بريدك وهنبعتلك رابط"
+4. حقل البريد الإلكتروني
+5. زر "إرسال"
+6. SuccessAlert (تظهر بعد الإرسال)
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم فاضي
+Loading	الزر Spinner، الحقل معطل
+Success	SuccessAlert "تم الإرسال، راجع بريدك" — الفورم يختفي
+Error — إيميل مش موجود	رسالة "البريد ده مش مسجل في النظام"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+ضغط "إرسال"	Supabase يبعت Reset Email	SuccessAlert تظهر
+ضغط "رجوع"	الرجوع لصفحة Login	/login
+
+7. الـ Validation
+
+الحقل	القاعدة
+البريد الإلكتروني	Required — تنسيق Email صحيح
+
+8. الـ Permissions
+
+صفحة عامة
+لو المستخدم مسجل → redirect للـ Dashboard
+
+✅ تم توصيف صفحة نسيت كلمة المرور /forgot-password
+
+📄 3. صفحة تعيين كلمة مرور جديدة — /reset-password
+
+1. الهدف من الصفحة
+تسمح للمستخدم بتعيين كلمة مرور جديدة بعد الضغط على رابط الاسترداد في إيميله.
+
+2. المستخدم المستهدف
+الكل — من وصل عن طريق رابط الإيميل فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageTitle	عنوان الصفحة
+NewPasswordInput	حقل كلمة المرور الجديدة
+ConfirmPasswordInput	حقل تأكيد كلمة المرور
+SaveButton	زر "حفظ كلمة المرور الجديدة"
+SuccessAlert	رسالة نجاح مع redirect
+ErrorAlert	رسالة لو الرابط منتهي الصلاحية
+
+4. ترتيب العناصر
+
+1. عنوان "تعيين كلمة مرور جديدة"
+2. ErrorAlert (لو الرابط منتهي — تظهر بدل الفورم)
+3. حقل "كلمة المرور الجديدة"
+4. حقل "تأكيد كلمة المرور"
+5. زر "حفظ"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم جاهز
+Token منتهي	ErrorAlert "الرابط منتهي الصلاحية" + رابط طلب رابط جديد
+كلمتا المرور مش متطابقتين	Inline Error تحت الحقل الثاني
+Success	SuccessAlert + redirect لـ /login بعد 3 ثواني
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+ضغط "حفظ"	تحديث كلمة المرور في Supabase	SuccessAlert ثم /login
+
+7. الـ Validation
+
+الحقل	القاعدة
+كلمة المرور الجديدة	Required — 8 أحرف على الأقل — حرف كبير + رقم
+تأكيد كلمة المرور	Required — يطابق الحقل الأول بالظبط
+
+8. الـ Permissions
+
+تحتاج Token صحيح في الـ URL
+بدون Token → redirect لـ /login
+
+✅ تم توصيف صفحة تعيين كلمة مرور جديدة /reset-password
+
+⏸️ توقفت هنا.
+
+الـ Public Pages الـ 3 اتوصفت. راجعهم وقولي:
+
+فيه تعديل في أي صفحة؟
+لو تمام، قولي "كمّل" وهنبدأ بصفحات الـ Owner (Dashboard).
+
+كمل كله بقي ال owner  او لو فيه اي حد غيره
+
+هنكمل كل الصفحات المتبقية — هنقسمها على أجزاء في نفس الرد بالترتيب.
+
+👑 OWNER + STAFF PAGES
+📄 4. الداشبورد الرئيسي — /dashboard
+
+1. الهدف من الصفحة
+نقطة البداية بعد تسجيل الدخول — تعطي صورة فورية عن حالة الجيم: الأعضاء، الإيرادات، والاشتراكات المنتهية قريباً.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+TopBar	اسم المستخدم + دوره + زر Logout
+Sidebar	قائمة التنقل الرئيسية (حسب الدور)
+KPICard	بطاقة رقم واحد (أعضاء نشطين / إيرادات اليوم / منتهيين قريباً)
+ExpiringList	جدول الاشتراكات المنتهية خلال 7 أيام
+QuickActionButton	أزرار "عضو جديد" و"اشتراك جديد"
+NotificationBell	أيقونة الإشعارات في الـ TopBar
+
+4. ترتيب العناصر
+
+1. TopBar (اسم المستخدم + Logout + NotificationBell)
+2. Sidebar (ثابت على اليسار — RTL: اليمين)
+3. عنوان الصفحة "الرئيسية"
+4. Quick Actions (عضو جديد / اشتراك جديد)
+5. KPI Cards (3 بطاقات في صف واحد)
+   ├── الأعضاء النشطين
+   ├── إيرادات اليوم
+   └── منتهيين خلال 7 أيام
+6. ExpiringList — جدول المنتهيين قريباً
+   └── كل صف: اسم العضو / الخطة / تاريخ الانتهاء / زر "تجديد سريع"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton Cards بدل الأرقام
+Empty — لا أعضاء	KPI Cards تعرض أصفار + رسالة "ابدأ بإضافة أعضاء"
+Empty — لا منتهيين	ExpiringList تعرض "لا توجد اشتراكات منتهية قريباً ✅"
+Error	رسالة "حدث خطأ في تحميل البيانات" + زر "إعادة المحاولة"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+كليك KPI "أعضاء نشطين"	فلتر الأعضاء النشطين	/members?filter=active
+كليك KPI "إيرادات اليوم"	تقرير مالي اليوم	/finance?date=today
+كليك KPI "منتهيين قريباً"	قائمة الاشتراكات المنتهية	/subscriptions?filter=expiring
+زر "عضو جديد"	الانتقال لفورم إضافة عضو	/members/new
+زر "اشتراك جديد"	الانتقال لفورم اشتراك	/subscriptions/new
+زر "تجديد سريع" في الجدول	فتح Modal تجديد الاشتراك	Modal تجديد
+
+7. الـ Validation
+لا يوجد — صفحة عرض فقط
+
+8. الـ Permissions
+
+العنصر	Owner	Staff
+عرض KPI الإيرادات	✅	❌ (مخفي)
+عرض باقي الـ KPIs	✅	✅
+زر "تجديد سريع"	✅	✅
+Quick Actions	✅	✅
+
+✅ تم توصيف صفحة Dashboard /dashboard
+
+📄 5. قائمة الأعضاء — /members
+
+1. الهدف من الصفحة
+عرض كل أعضاء الجيم مع إمكانية البحث والفلترة والوصول لملف كل عضو.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "إضافة عضو"
+SearchBar	بحث نصي بالاسم أو الهاتف
+FilterTabs	فلتر: الكل / نشط / منتهي / ملغي / مؤرشف
+MembersTable	جدول الأعضاء
+MemberRow	صف واحد: صورة / اسم / هاتف / حالة الاشتراك / تاريخ الانتهاء
+SubscriptionBadge	badge ملون: نشط/منتهي/ملغي/بدون اشتراك
+Pagination	تنقل بين الصفحات
+EmptyState	رسالة لما مفيش نتائج
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "الأعضاء" + زر "إضافة عضو")
+2. SearchBar
+3. FilterTabs (الكل / نشط / منتهي / ملغي / مؤرشف)
+4. MembersTable
+   └── MemberRow × n
+5. Pagination
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton rows في الجدول
+Empty — لا أعضاء	EmptyState "لا يوجد أعضاء بعد — أضف أول عضو" + زر
+Empty — بحث بدون نتائج	EmptyState "لا توجد نتائج لـ [كلمة البحث]"
+Error	رسالة خطأ + زر إعادة المحاولة
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "إضافة عضو"	الانتقال لفورم إضافة	/members/new
+كتابة في SearchBar	فلترة فورية (debounced)	تحديث الجدول
+كليك على FilterTab	فلترة حسب الحالة	تحديث الجدول
+كليك على صف العضو	فتح ملف العضو	/members/[id]
+
+7. الـ Validation
+لا يوجد — صفحة عرض وبحث فقط
+
+8. الـ Permissions
+
+العنصر	Owner	Staff
+عرض القائمة	✅	✅
+زر "إضافة عضو"	✅	✅
+فلتر "مؤرشف"	✅	✅
+
+✅ تم توصيف صفحة قائمة الأعضاء /members
+
+📄 6. إضافة عضو جديد — /members/new
+
+1. الهدف من الصفحة
+تسجيل بيانات عضو جديد في النظام مع إمكانية إنشاء اشتراك فوري.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "رجوع"
+AvatarUpload	رفع صورة العضو
+MemberForm	فورم البيانات الأساسية
+SaveButton	زر حفظ
+SuccessModal	"تم الحفظ — هل تريد إنشاء اشتراك الآن؟"
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "عضو جديد")
+2. AvatarUpload (صورة دائرية قابلة للرفع)
+3. MemberForm
+   ├── الاسم الكامل *
+   ├── رقم الهاتف *
+   ├── البريد الإلكتروني
+   ├── الرقم القومي
+   └── ملاحظات (Textarea)
+4. زر "حفظ العضو"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم فاضي
+Loading	الزر Spinner، الحقول معطلة
+Error — رقم مكرر	Inline Error تحت حقل الهاتف
+Success	SuccessModal "تم الحفظ — هل تنشئ اشتراكاً الآن؟"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "حفظ العضو"	حفظ البيانات في DB	SuccessModal
+SuccessModal "نعم"	الانتقال لفورم اشتراك	/subscriptions/new?member=[id]
+SuccessModal "لا"	الانتقال لملف العضو	/members/[id]
+زر "رجوع"	الرجوع بدون حفظ	/members
+
+7. الـ Validation
+
+الحقل	القاعدة
+الاسم الكامل	Required — 3 أحرف على الأقل
+رقم الهاتف	Required — 11 رقم — فريد في النظام
+البريد الإلكتروني	اختياري — تنسيق Email صحيح
+الرقم القومي	اختياري — 14 رقم
+ملاحظات	اختياري — 500 حرف كحد أقصى
+
+8. الـ Permissions
+Owner + Staff — بدون قيود
+
+✅ تم توصيف صفحة إضافة عضو /members/new
+
+📄 7. ملف العضو — /members/[id]
+
+1. الهدف من الصفحة
+عرض كل بيانات العضو + اشتراكه الحالي + تاريخ اشتراكاته مع إمكانية التعديل والإجراءات.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	اسم العضو + أزرار الإجراءات
+MemberProfileCard	صورة + بيانات العضو الأساسية
+ActiveSubscriptionCard	الاشتراك الحالي + حالته + أيام متبقية
+SubscriptionHistoryTable	تاريخ كل الاشتراكات السابقة
+ActionButtons	تعديل / أرشفة / اشتراك جديد / تجديد
+ConfirmDialog	تأكيد الإجراءات الحساسة
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + اسم العضو + أزرار: تعديل / أرشفة)
+2. MemberProfileCard
+   ├── صورة العضو
+   ├── الاسم + الهاتف + الإيميل
+   └── الرقم القومي + تاريخ الانضمام + ملاحظات
+3. ActiveSubscriptionCard
+   ├── الخطة الحالية + الحالة (Badge)
+   ├── تاريخ البداية / الانتهاء
+   ├── الأيام المتبقية (Progress Bar)
+   └── أزرار: تجديد / إلغاء
+4. SubscriptionHistoryTable
+   └── صف لكل اشتراك: الخطة / المدة / المبلغ / الحالة
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton للـ Cards
+بدون اشتراك	ActiveSubscriptionCard تعرض "لا يوجد اشتراك نشط" + زر "إنشاء اشتراك"
+اشتراك منتهي	Badge أحمر + زر "تجديد" بارز
+عضو مؤرشف	Banner تحذيري "هذا العضو مؤرشف" + زر "إلغاء الأرشفة"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "تعديل"	الانتقال لفورم التعديل	/members/[id]/edit
+زر "أرشفة"	ConfirmDialog	تغيير حالة العضو → مؤرشف
+زر "اشتراك جديد"	الانتقال لفورم اشتراك	/subscriptions/new?member=[id]
+زر "تجديد"	Modal تجديد الاشتراك	تحديث الصفحة
+زر "إلغاء الاشتراك"	ConfirmDialog	تغيير حالة الاشتراك → ملغي
+
+7. الـ Validation
+لا يوجد — صفحة عرض + إجراءات
+
+8. الـ Permissions
+
+العنصر	Owner	Staff
+عرض الملف	✅	✅
+تعديل البيانات	✅	✅
+أرشفة العضو	✅	✅
+إلغاء الاشتراك	✅	✅
+
+✅ تم توصيف صفحة ملف العضو /members/[id]
+
+📄 8. تعديل بيانات العضو — /members/[id]/edit
+
+1. الهدف من الصفحة
+تعديل بيانات عضو موجود.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+نفس مكونات /members/new مع تحميل البيانات الحالية مسبقاً.
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "تعديل: [اسم العضو]")
+2. AvatarUpload (الصورة الحالية محملة)
+3. MemberForm (محشو بالبيانات الحالية)
+4. زر "حفظ التعديلات"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton للفورم أثناء تحميل البيانات
+Dirty	زر الحفظ يتفعّل فقط لو فيه تغيير
+Success	Toast "تم الحفظ ✅" + رجوع لملف العضو
+Error	Inline Errors على الحقول الغلط
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "حفظ التعديلات"	تحديث البيانات في DB	/members/[id] + Toast
+زر "رجوع"	رجوع بدون حفظ	/members/[id]
+
+7. الـ Validation
+نفس قواعد /members/new — مع استثناء رقم الهاتف من الـ uniqueness check على نفس العضو.
+
+8. الـ Permissions
+Owner + Staff
+
+✅ تم توصيف صفحة تعديل العضو /members/[id]/edit
+
+📄 9. قائمة الاشتراكات — /subscriptions
+
+1. الهدف من الصفحة
+عرض كل اشتراكات الجيم مع فلترة حسب الحالة.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "اشتراك جديد"
+FilterTabs	الكل / نشط / منتهي / ملغي / منتهي قريباً
+SubscriptionsTable	جدول الاشتراكات
+SubscriptionRow	اسم العضو / الخطة / البداية / النهاية / الحالة
+SubscriptionBadge	badge ملون للحالة
+Pagination	تنقل بين الصفحات
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان + زر "اشتراك جديد")
+2. FilterTabs
+3. SubscriptionsTable
+   └── SubscriptionRow × n
+4. Pagination
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton rows
+Empty	"لا توجد اشتراكات في هذا التصنيف"
+Error	رسالة خطأ + إعادة المحاولة
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "اشتراك جديد"	الانتقال للفورم	/subscriptions/new
+كليك على صف	فتح تفاصيل الاشتراك	/subscriptions/[id]
+كليك FilterTab	فلترة النتائج	تحديث الجدول
+
+7. الـ Validation
+لا يوجد
+
+8. الـ Permissions
+Owner + Staff — بدون قيود
+
+✅ تم توصيف صفحة قائمة الاشتراكات /subscriptions
+
+📄 10. اشتراك جديد — /subscriptions/new
+
+1. الهدف من الصفحة
+إنشاء اشتراك جديد لعضو موجود في النظام.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + رجوع
+MemberSearchSelect	بحث واختيار العضو
+PlanSelect	قائمة خطط الاشتراك المتاحة
+DatePicker	تاريخ البداية
+EndDateDisplay	تاريخ النهاية (يُحسب تلقائياً)
+AmountInput	المبلغ المدفوع
+PaymentMethodSelect	كاش / فوري / انستا-باي
+ConfirmationModal	ملخص الاشتراك قبل الحفظ
+ReceiptModal	الإيصال بعد الحفظ
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "اشتراك جديد")
+2. MemberSearchSelect (بحث بالاسم أو الهاتف) *
+3. PlanSelect (اختيار الخطة) *
+4. DatePicker (تاريخ البداية) *
+5. EndDateDisplay (تاريخ النهاية — مقروء فقط)
+6. AmountInput (المبلغ المدفوع) *
+7. PaymentMethodSelect *
+8. زر "معاينة وتأكيد"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم فاضي
+عضو محدد	اسم العضو يظهر مع اشتراكه الحالي (لو موجود) تحذير
+خطة محددة	تاريخ النهاية يُحسب فوراً
+ConfirmationModal	ملخص كامل قبل الحفظ
+Success	ReceiptModal + خيار طباعة
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+اختيار عضو	تحميل بياناته + اشتراكه الحالي	تحديث الفورم
+اختيار خطة	حساب تاريخ النهاية	تحديث EndDateDisplay
+زر "معاينة وتأكيد"	فتح ConfirmationModal	Modal
+ConfirmationModal "تأكيد"	حفظ الاشتراك في DB	ReceiptModal
+ReceiptModal "طباعة"	طباعة PDF	فتح PDF
+ReceiptModal "تخطي"	إغلاق Modal	/subscriptions/[id]
+
+7. الـ Validation
+
+الحقل	القاعدة
+العضو	Required — موجود في النظام
+الخطة	Required
+تاريخ البداية	Required — لا يكون في الماضي
+المبلغ المدفوع	Required — رقم موجب
+طريقة الدفع	Required
+
+8. الـ Permissions
+Owner + Staff
+
+✅ تم توصيف صفحة اشتراك جديد /subscriptions/new
+
+📄 11. تفاصيل الاشتراك — /subscriptions/[id]
+
+1. الهدف من الصفحة
+عرض تفاصيل اشتراك واحد مع إمكانية التجديد أو الإلغاء.
+
+2. المستخدم المستهدف
+Owner + Staff
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + رجوع
+SubscriptionDetailCard	كل تفاصيل الاشتراك
+MemberMiniCard	بطاقة مختصرة عن العضو مع رابط لملفه
+StatusBadge	حالة الاشتراك بالألوان
+RenewModal	Modal تجديد
+ConfirmDialog	تأكيد الإلغاء
+ReceiptButton	زر طباعة الإيصال
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "تفاصيل الاشتراك")
+2. MemberMiniCard (اسم العضو + هاتفه + رابط لملفه)
+3. SubscriptionDetailCard
+   ├── الخطة + StatusBadge
+   ├── تاريخ البداية / الانتهاء
+   ├── الأيام المتبقية
+   ├── المبلغ المدفوع + طريقة الدفع
+   └── تاريخ التسجيل + من سجّله
+4. أزرار الإجراءات: تجديد / إلغاء / طباعة إيصال
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+نشط	زر "تجديد" + زر "إلغاء" ظاهرين
+منتهي	زر "تجديد" فقط بشكل بارز
+ملغي	الأزرار مخفية — Badge "ملغي" فقط
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "تجديد"	فتح RenewModal	Modal
+RenewModal "تأكيد"	إنشاء اشتراك جديد	تحديث الصفحة + ReceiptModal
+زر "إلغاء"	ConfirmDialog	تغيير الحالة → ملغي
+زر "طباعة إيصال"	توليد PDF	فتح PDF للطباعة
+
+7. الـ Validation
+لا يوجد — صفحة عرض وإجراءات
+
+8. الـ Permissions
+Owner + Staff — بدون قيود
+
+✅ تم توصيف صفحة تفاصيل الاشتراك /subscriptions/[id]
+
+👑 OWNER ONLY PAGES
+📄 12. الملخص المالي — /finance
+
+1. الهدف من الصفحة
+عرض ملخص الإيرادات والمصاريف مع صافي الربح وفلتر زمني.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+DateRangeFilter	فلتر: اليوم / هذا الشهر / شهر محدد
+FinanceSummaryCards	إجمالي إيرادات / مصاريف / صافي
+RevenueChart	رسم بياني شهري للإيرادات
+QuickLinks	روابط لـ /income و /expenses
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "المالية")
+2. DateRangeFilter
+3. FinanceSummaryCards (3 بطاقات: إيرادات / مصاريف / صافي)
+4. RevenueChart (بار شارت شهري)
+5. QuickLinks (زر "عرض الإيرادات" + زر "عرض المصاريف")
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton Cards + Skeleton Chart
+Empty	"لا توجد بيانات مالية لهذه الفترة"
+صافي سالب	رقم الصافي بالأحمر
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+تغيير DateRangeFilter	تحديث الأرقام والشارت	تحديث الصفحة
+زر "عرض الإيرادات"	/finance/income	انتقال
+زر "عرض المصاريف"	/finance/expenses	انتقال
+
+7. الـ Validation
+لا يوجد
+
+8. الـ Permissions
+Owner فقط — Staff يُعاد توجيهه لـ /dashboard
+
+✅ تم توصيف صفحة الملخص المالي /finance
+
+📄 13. الإيرادات — /finance/income
+
+1. الهدف من الصفحة
+عرض كل الإيرادات (الاشتراكات المدفوعة) مع تفاصيل كل عملية.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+DateRangeFilter	فلتر زمني
+TotalIncomeCard	إجمالي الإيرادات في الفترة
+IncomeTable	جدول تفصيلي لكل اشتراك مدفوع
+IncomeRow	اسم العضو / الخطة / المبلغ / طريقة الدفع / التاريخ
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "الإيرادات")
+2. DateRangeFilter
+3. TotalIncomeCard (إجمالي الفترة)
+4. IncomeTable
+5. Pagination
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton
+Empty	"لا توجد إيرادات في هذه الفترة"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+تغيير الفلتر	تحديث البيانات	تحديث الجدول
+كليك على صف	فتح تفاصيل الاشتراك	/subscriptions/[id]
+
+7. الـ Validation
+لا يوجد
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة الإيرادات /finance/income
+
+📄 14. المصاريف — /finance/expenses
+
+1. الهدف من الصفحة
+عرض وإضافة مصاريف الجيم.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "إضافة مصروف"
+DateRangeFilter	فلتر زمني
+TotalExpensesCard	إجمالي المصاريف
+ExpensesTable	جدول المصاريف
+ExpenseRow	التصنيف / الوصف / المبلغ / التاريخ
+AddExpenseModal	Modal إضافة مصروف جديد
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان + زر "إضافة مصروف")
+2. DateRangeFilter
+3. TotalExpensesCard
+4. ExpensesTable
+5. Pagination
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton
+Empty	"لا توجد مصاريف مسجلة"
+AddExpenseModal	Modal منفصل
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "إضافة مصروف"	فتح AddExpenseModal	Modal
+Modal "حفظ"	تسجيل المصروف	تحديث الجدول + Toast
+تغيير الفلتر	تحديث البيانات	تحديث الجدول
+
+7. الـ Validation (AddExpenseModal)
+
+الحقل	القاعدة
+المبلغ	Required — رقم موجب
+التصنيف	Required — من قائمة محددة (إيجار/كهرباء/معدات/رواتب/أخرى)
+التاريخ	Required — لا يكون في المستقبل
+الوصف	اختياري — 200 حرف كحد أقصى
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة المصاريف /finance/expenses
+
+📄 15. قائمة الموظفين — /staff
+
+1. الهدف من الصفحة
+عرض وإدارة الموظفين العاملين في الجيم.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "إضافة موظف"
+StaffTable	جدول الموظفين
+StaffRow	الاسم / الإيميل / الهاتف / الدور / تاريخ الإضافة
+DeleteConfirmDialog	تأكيد الحذف
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "الموظفين" + زر "إضافة موظف")
+2. StaffTable
+   └── StaffRow × n (مع زر حذف في كل صف)
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton
+Empty	"لا يوجد موظفون مضافون بعد"
+حذف	DeleteConfirmDialog يظهر
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "إضافة موظف"	الانتقال لفورم إضافة	/staff/new
+زر "حذف" في الصف	DeleteConfirmDialog	حذف + Toast
+
+7. الـ Validation
+لا يوجد
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة قائمة الموظفين /staff
+
+📄 16. إضافة موظف — /staff/new
+
+1. الهدف من الصفحة
+إضافة موظف جديد وإرسال دعوة تسجيل على إيميله.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + رجوع
+StaffForm	فورم بيانات الموظف
+InviteButton	زر "إرسال الدعوة"
+SuccessAlert	تأكيد إرسال الدعوة
+
+4. ترتيب العناصر
+
+1. PageHeader (← رجوع + عنوان "إضافة موظف")
+2. StaffForm
+   ├── الاسم الكامل *
+   ├── البريد الإلكتروني *
+   └── رقم الهاتف *
+3. زر "إرسال الدعوة"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Default	الفورم فاضي
+Loading	الزر Spinner
+Success	SuccessAlert "تم إرسال الدعوة لـ [إيميل]"
+Error — إيميل مكرر	Inline Error "الإيميل ده مسجل بالفعل"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "إرسال الدعوة"	إنشاء حساب + بعت دعوة بالإيميل	SuccessAlert
+زر "رجوع"	رجوع بدون إرسال	/staff
+
+7. الـ Validation
+
+الحقل	القاعدة
+الاسم الكامل	Required — 3 أحرف على الأقل
+البريد الإلكتروني	Required — تنسيق صحيح — فريد في النظام
+رقم الهاتف	Required — 11 رقم
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة إضافة موظف /staff/new
+
+📄 17. إعدادات الجيم — /settings
+
+1. الهدف من الصفحة
+تعديل بيانات الجيم الأساسية التي تظهر في الإيصالات والنظام.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان
+LogoUpload	رفع شعار الجيم
+GymInfoForm	فورم بيانات الجيم
+SaveButton	حفظ التعديلات
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "إعدادات الجيم")
+2. LogoUpload (شعار الجيم الحالي + زر تغيير)
+3. GymInfoForm
+   ├── اسم الجيم *
+   ├── رقم التواصل *
+   ├── العنوان
+   └── البريد الإلكتروني للتواصل
+4. زر "حفظ التعديلات"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	البيانات الحالية تُحمَّل في الفورم
+Dirty	الزر يتفعّل عند أي تغيير
+Success	Toast "تم الحفظ ✅"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+رفع شعار	رفع الصورة لـ Supabase Storage	تحديث الشعار فوراً
+زر "حفظ"	تحديث بيانات الجيم	Toast نجاح
+
+7. الـ Validation
+
+الحقل	القاعدة
+اسم الجيم	Required — 3 أحرف على الأقل
+رقم التواصل	Required — 11 رقم
+البريد الإلكتروني	اختياري — تنسيق صحيح
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة إعدادات الجيم /settings
+
+📄 18. إدارة خطط الاشتراك — /settings/plans
+
+1. الهدف من الصفحة
+إنشاء وتعديل خطط الاشتراك المتاحة في النظام.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان + زر "خطة جديدة"
+PlansTable	جدول الخطط الموجودة
+PlanRow	اسم الخطة / المدة / السعر / أزرار تعديل
+PlanModal	Modal إضافة أو تعديل خطة
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "خطط الاشتراك" + زر "خطة جديدة")
+2. PlansTable
+   └── PlanRow × n (مع زر تعديل لكل خطة)
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Empty	"لا توجد خطط — أضف خطة الآن"
+PlanModal — إضافة	الفورم فاضي
+PlanModal — تعديل	الفورم محشو بالبيانات الحالية
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+زر "خطة جديدة"	فتح PlanModal فاضي	Modal
+زر "تعديل" في الصف	فتح PlanModal محشو	Modal
+Modal "حفظ"	إضافة/تحديث الخطة	تحديث الجدول + Toast
+
+7. الـ Validation (PlanModal)
+
+الحقل	القاعدة
+اسم الخطة	Required — فريد
+المدة (بالأيام)	Required — رقم موجب
+السعر	Required — رقم موجب
+الوصف	اختياري
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة خطط الاشتراك /settings/plans
+
+📄 19. إعدادات التنبيهات — /settings/notifications
+
+1. الهدف من الصفحة
+ضبط متى وكيف يتم إرسال تنبيهات انتهاء الاشتراك.
+
+2. المستخدم المستهدف
+Owner فقط
+
+3. الـ Components
+
+Component	الوظيفة
+PageHeader	عنوان
+NotificationToggle	تفعيل/تعطيل التنبيهات
+DaysBeforeInput	عدد الأيام قبل الانتهاء (7 / 3)
+SaveButton	حفظ الإعدادات
+
+4. ترتيب العناصر
+
+1. PageHeader (عنوان "إعدادات التنبيهات")
+2. Toggle "تفعيل التنبيهات التلقائية"
+3. DaysBeforeInput — "إرسال تنبيه قبل كم يوم؟" (7 / 3)
+4. زر "حفظ"
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Toggle OFF	باقي الإعدادات تتعطل وتتشال
+Success	Toast "تم حفظ الإعدادات"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+تغيير Toggle	تفعيل/تعطيل كل التنبيهات	تحديث الـ UI
+زر "حفظ"	حفظ الإعدادات	Toast نجاح
+
+7. الـ Validation
+
+الحقل	القاعدة
+أيام التنبيه	Required — رقم بين 1 و30
+
+8. الـ Permissions
+Owner فقط
+
+✅ تم توصيف صفحة إعدادات التنبيهات /settings/notifications
+
+👤 MEMBER ONLY PAGES
+📄 20. بورتال العضو — /my-subscription
+
+1. الهدف من الصفحة
+تسمح للعضو بمتابعة اشتراكه الحالي وتاريخ اشتراكاته السابقة.
+
+2. المستخدم المستهدف
+Member فقط
+
+3. الـ Components
+
+Component	الوظيفة
+TopBar	اسم العضو + Logout (بدون Sidebar)
+MemberProfileCard	بيانات العضو الشخصية
+ActiveSubscriptionCard	الاشتراك الحالي + أيام متبقية
+DaysProgressBar	شريط تقدم الأيام المتبقية
+RenewalAlert	رسالة "تواصل للتجديد" لو منتهي
+SubscriptionHistoryTabs	تبويبان: الحالي / السابقة
+PastSubscriptionsTable	جدول الاشتراكات القديمة
+
+4. ترتيب العناصر
+
+1. TopBar (اسم العضو + زر Logout)
+2. MemberProfileCard
+   ├── صورة + الاسم
+   └── رقم الهاتف
+3. SubscriptionHistoryTabs
+   ├── تبويب "اشتراكي الحالي"
+   │    ├── ActiveSubscriptionCard
+   │    │    ├── اسم الخطة + StatusBadge
+   │    │    ├── تاريخ البداية / الانتهاء
+   │    │    └── DaysProgressBar + عدد الأيام المتبقية
+   │    └── RenewalAlert (تظهر فقط لو منتهي/ملغي)
+   └── تبويب "اشتراكاتي السابقة"
+        └── PastSubscriptionsTable
+
+5. الحالات المختلفة
+
+الحالة	الوصف
+Loading	Skeleton Cards
+اشتراك نشط	DaysProgressBar خضراء + الأيام المتبقية
+اشتراك ينتهي قريباً (≤7 أيام)	StatusBadge برتقالي + RenewalAlert تحذيرية
+اشتراك منتهي	StatusBadge أحمر + RenewalAlert "تواصل مع الاستقبال" + رقم الجيم
+بدون اشتراك	رسالة "لا يوجد اشتراك نشط — تواصل مع الاستقبال"
+لا توجد اشتراكات سابقة	"لا توجد اشتراكات سابقة"
+
+6. الـ Actions
+
+Action	يعمل إيه	بعد التنفيذ
+كليك تبويب "السابقة"	تحميل الاشتراكات القديمة	تحديث المحتوى
+كليك اشتراك في الجدول	عرض تفاصيله	Expand inline أو Modal
+زر Logout	مسح الـ Session	/login
+
+7. الـ Validation
+لا يوجد — صفحة عرض فقط
+
+8. الـ Permissions
+Member فقط — Owner/Staff يُعادون توجيههم لـ /dashboard
+
+✅ تم توصيف صفحة بورتال العضو /my-subscription
+
+📋 ملخص الـ UX Specification
+#	الصفحة	Route	الأدوار
+1	تسجيل الدخول	/login	الكل
+2	نسيت كلمة المرور	/forgot-password	الكل
+3	تعيين كلمة مرور جديدة	/reset-password	الكل
+4	Dashboard	/dashboard	Owner + Staff
+5	قائمة الأعضاء	/members	Owner + Staff
+6	إضافة عضو	/members/new	Owner + Staff
+7	ملف العضو	/members/[id]	Owner + Staff
+8	تعديل العضو	/members/[id]/edit	Owner + Staff
+9	قائمة الاشتراكات	/subscriptions	Owner + Staff
+10	اشتراك جديد	/subscriptions/new	Owner + Staff
+11	تفاصيل الاشتراك	/subscriptions/[id]	Owner + Staff
+12	الملخص المالي	/finance	Owner فقط
+13	الإيرادات	/finance/income	Owner فقط
+14	المصاريف	/finance/expenses	Owner فقط
+15	قائمة الموظفين	/staff	Owner فقط
+16	إضافة موظف	/staff/new	Owner فقط
+17	إعدادات الجيم	/settings	Owner فقط
+18	خطط الاشتراك	/settings/plans	Owner فقط
+19	إعدادات التنبيهات	/settings/notifications	Owner فقط
+20	بورتال العضو	/my-subscription	Member فقط
+

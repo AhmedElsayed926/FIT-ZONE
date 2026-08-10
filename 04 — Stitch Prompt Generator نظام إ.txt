@@ -1,0 +1,2494 @@
+Prompt 1 — /login (تسجيل الدخول)
+
+Design an Arabic RTL login screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0 exactly.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Allow Owner, Staff, and Member to log in using Email and Password,
+then redirect each to their appropriate screen based on their role.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+Split screen — two equal halves (50/50):
+
+RIGHT HALF (RTL = visual left):
+- Background: #080808 with grain texture overlay
+- Large atmospheric orange glow orb: radial gradient
+  rgba(255,77,0,0.15) → transparent, positioned top-left area
+- Centered vertically: gym logo placeholder (orange square 40×40
+  + gym name in Cairo Black 28px white) at top
+- Below logo: large bold Arabic tagline in Cairo Black 48px white
+  "أدِر جيمك. بالطريقة الصحيحة."
+- Below tagline: 3 feature pills stacked:
+  Each pill: dark card #111111, border #2A2A2A, border-radius 999px
+  padding 10px 20px — icon #FF4D00 + text #888888 14px
+  • 🏋️ "إدارة الأعضاء والاشتراكات"
+  • 💰 "تقارير مالية لحظية"
+  • 🔔 "تنبيهات تجديد تلقائية"
+- Bottom: subtle grain overlay on this half
+
+LEFT HALF (RTL = visual right):
+- Background: #0D0D0D
+- Border-right: 1px solid #2A2A2A (RTL separator)
+- Login form card: centered vertically, max-width 400px,
+  NO card border — blends into background
+- Form content described below
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Full screen #080808 background + grain texture
+- Top: orange glow orb top-center (subtle)
+- Gym logo + name centered at top (margin-top 48px)
+- Form directly below with 24px horizontal padding
+- No split panel, no feature pills
+- All form elements full width
+
+═══════════════════════════════════════════
+FORM COMPONENTS (top to bottom)
+═══════════════════════════════════════════
+1. Form title: "تسجيل الدخول" — Cairo Black 28px #F5F5F5
+   subtitle: "أدخل بياناتك للوصول للنظام" — 13px #888888
+
+2. Vertical spacer 32px
+
+3. ErrorAlert (hidden by default, shown on error):
+   Background: rgba(239,68,68,0.1)
+   Border: 1px solid rgba(239,68,68,0.3)
+   Border-radius: 8px, padding 12px 16px
+   Left border (RTL=right): 3px solid #EF4444
+   Icon: ⚠️ red + text "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+   Text: #EF4444, 13px
+
+4. Email input field:
+   Label above: "البريد الإلكتروني" 13px #888888 — aligns RIGHT (RTL)
+   Input: background #111111, border #2A2A2A, height 44px,
+   border-radius 8px, text #F5F5F5, placeholder #555555
+   Right icon (RTL): envelope icon #555555
+   Focus state: border #FF4D00, glow shadow
+
+5. Password input field:
+   Label above: "كلمة المرور" — same style
+   Input: same dark style
+   Left icon (RTL = right side): eye/eye-off toggle #555555
+   Right icon (RTL = left): lock icon #555555
+
+6. Row: "تذكرني" checkbox (right-aligned RTL) + label to its right
+   Checkbox unchecked: border #2A2A2A, background #111111
+   Checkbox checked: background #FF4D00, checkmark black
+   Label: 13px #888888
+
+7. Primary CTA button (full width, 48px height):
+   Background: #FF4D00
+   Text: "دخول" Cairo Bold 16px #000000
+   Border-radius: 8px
+   Glow: box-shadow 0 0 24px rgba(255,77,0,0.35)
+   Hover: glow intensifies + translateY(-1px)
+
+8. Forgot password link (centered):
+   "نسيت كلمة المرور؟" — 13px #888888
+   Hover: color #FF4D00, underline
+
+═══════════════════════════════════════════
+STATES TO SHOW
+═══════════════════════════════════════════
+- Default: empty form, all dark inputs
+- Error: ErrorAlert visible, inputs with red border glow
+- Loading: Button shows spinner (white), text hidden,
+  inputs disabled at 50% opacity, cursor not-allowed
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Grain texture must be visible but not distracting
+- Orange glow orb gives depth without competing with form
+- WCAG AA contrast: all text against dark backgrounds verified
+- RTL: labels right-aligned, icons on correct RTL sides
+- Desktop and Mobile are distinct layouts — not scaled versions
+Prompt 2 — /forgot-password (نسيت كلمة المرور)
+
+Design an Arabic RTL Forgot Password screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Allow users to request a password reset link sent to their email.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+- Page background: #080808 + grain texture overlay
+- Subtle orange glow orb top-center:
+  radial-gradient rgba(255,77,0,0.12) → transparent, 600px diameter
+- Centered card: max-width 460px, background #111111,
+  border 1px solid #2A2A2A, border-radius 12px, padding 48px 40px
+- Card has inner shadow: inset 0 1px 0 rgba(255,255,255,0.03)
+- Card is vertically centered on page
+
+MOBILE LAYOUT:
+- Full screen #080808, no card
+- 24px horizontal padding
+- Orange glow orb at top (smaller, 300px)
+- All content full width
+
+═══════════════════════════════════════════
+COMPONENTS (top to bottom inside card)
+═══════════════════════════════════════════
+1. Back link (top of card):
+   Arrow icon (→ pointing RIGHT in RTL) + "رجوع لتسجيل الدخول"
+   Color: #888888, size 13px
+   Hover: #FF4D00
+   Aligned to RIGHT (RTL)
+
+2. Orange icon circle (centered):
+   Circle 56px diameter, background rgba(255,77,0,0.1),
+   border 1px solid rgba(255,77,0,0.2)
+   Lock icon inside, color #FF4D00, size 24px
+
+3. Title: "استعادة كلمة المرور"
+   Cairo Black 26px #F5F5F5 — centered
+
+4. Description text (centered):
+   "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين"
+   14px #888888, line-height 1.7, max-width 320px centered
+
+5. Email input:
+   Label: "البريد الإلكتروني" — right-aligned (RTL), 13px #888888
+   Input: full width, background #0D0D0D, border #2A2A2A,
+   height 44px, border-radius 8px
+   Right icon (RTL): envelope #555555
+   Focus: #FF4D00 border + glow
+
+6. Submit button (full width, 48px):
+   Background #FF4D00, text "إرسال الرابط" Cairo Bold #000
+   Orange glow on hover
+
+7. SuccessAlert (replaces form on success):
+   Green circle icon (checkmark) 56px centered
+   Title: "تم الإرسال!" 22px #F5F5F5 centered
+   Body: "راجع بريدك الإلكتروني — الرابط صالح لمدة 24 ساعة"
+   13px #888888 centered
+   Secondary link: "لم يصلك الرابط؟ إعادة الإرسال" — #FF4D00 13px
+
+═══════════════════════════════════════════
+STATES TO SHOW
+═══════════════════════════════════════════
+- Default: form visible
+- Loading: button spinner, input disabled
+- Success: SuccessAlert replaces form entirely
+- Error: inline red text below email "البريد غير مسجل في النظام"
+  + input border turns red
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Card on desktop floats above dark background with subtle depth
+- Grain texture adds cinematic feel to empty space around card
+- Orange icon circle establishes visual hierarchy before title
+- Mobile: no card borders, content flows full width
+- High contrast: all text meets WCAG AA on dark backgrounds
+Prompt 3 — /reset-password (تعيين كلمة مرور جديدة)
+
+Design an Arabic RTL Reset Password screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Allow users who clicked the email reset link to set a new password.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+- Same centered card layout as /forgot-password
+- Page background #080808 + grain texture
+- Orange glow orb top-center
+- Card: max-width 460px, background #111111,
+  border #2A2A2A, border-radius 12px, padding 48px 40px
+
+MOBILE LAYOUT:
+- Full screen, no card, 24px padding
+
+═══════════════════════════════════════════
+COMPONENTS — VALID TOKEN STATE (top to bottom)
+═══════════════════════════════════════════
+1. Orange key icon circle (centered):
+   56px, background rgba(255,77,0,0.1), border rgba(255,77,0,0.2)
+   Key icon #FF4D00 24px
+
+2. Title: "تعيين كلمة مرور جديدة"
+   Cairo Black 26px #F5F5F5 centered
+
+3. Description: "اختر كلمة مرور قوية لحماية حسابك"
+   14px #888888 centered
+
+4. New password input:
+   Label: "كلمة المرور الجديدة" right-aligned RTL
+   Input: dark style, eye toggle on left (RTL)
+   Below input: password strength bar (full width, 4px height):
+   - Weak: 33% width, color #EF4444
+   - Medium: 66% width, color #F59E0B
+   - Strong: 100% width, color #22C55E
+   Strength label text: small 12px matching color
+
+5. Confirm password input:
+   Label: "تأكيد كلمة المرور"
+   Inline error below (shown when mismatch):
+   "كلمتا المرور غير متطابقتين" — 12px #EF4444, right-aligned RTL
+
+6. Submit button (full width, 48px):
+   "حفظ كلمة المرور" — #FF4D00, black text, orange glow
+
+═══════════════════════════════════════════
+EXPIRED TOKEN STATE (replaces entire form)
+═══════════════════════════════════════════
+- Red circle icon: 56px, background rgba(239,68,68,0.1),
+  border rgba(239,68,68,0.3), X icon #EF4444
+- Title: "انتهت صلاحية الرابط" 22px #F5F5F5
+- Body: "هذا الرابط لم يعد صالحاً. اطلب رابطاً جديداً."
+  14px #888888
+- Button: "طلب رابط جديد" — outline style,
+  border #FF4D00, text #FF4D00, transparent background
+
+═══════════════════════════════════════════
+SUCCESS STATE (replaces form after save)
+═══════════════════════════════════════════
+- Green circle icon: checkmark #22C55E
+- Title: "تم تغيير كلمة المرور!" 22px #F5F5F5
+- Body: "سيتم تحويلك لتسجيل الدخول خلال 3 ثوانٍ..."
+  14px #888888
+- Countdown progress bar: thin 4px bar #FF4D00 animating
+  from 100% → 0% over 3 seconds
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Three distinct states must be visually clear and self-contained
+- Password strength bar adds visual feedback without clutter
+- Countdown bar on success creates satisfying micro-interaction
+- All dark inputs on dark card — use subtle inner shadows
+  to differentiate input from card background
+- RTL: all labels right, eye icon on right side of input (RTL left)
+Prompt 4 — /dashboard (الداشبورد الرئيسي)
+
+Design an Arabic RTL Dashboard screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Main screen after login for Owner and Staff — shows real-time
+snapshot: active members, today's revenue, expiring subscriptions.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+Overall structure:
+- Page background: #080808 + grain texture (full screen fixed)
+- SIDEBAR: fixed RIGHT (RTL), 260px wide, background #0D0D0D,
+  border-left 1px solid #2A2A2A (RTL = left border)
+- TOPBAR: fixed top, spans main content area, 64px height,
+  background #0D0D0D, border-bottom 1px solid #2A2A2A
+- MAIN CONTENT: left of sidebar (RTL), padding 32px,
+  background #080808
+
+SIDEBAR CONTENTS:
+Top section:
+- Gym logo: orange square 32×32 + gym name Cairo Black 18px white
+- Separator line #2A2A2A
+
+Navigation links (stacked, each 48px height):
+Each link: icon (20px) + Arabic label, padding 0 20px
+- الرئيسية        (active)
+- الأعضاء
+- الاشتراكات
+- المالية         (Owner only — show with subtle lock icon for Staff)
+- الموظفين        (Owner only)
+- الإعدادات       (Owner only)
+
+Active link style:
+- Background: rgba(255,77,0,0.08)
+- Right border (RTL = left): 3px solid #FF4D00
+- Icon + text: #FF4D00
+
+Inactive link style:
+- Background: transparent
+- Icon: #555555, text: #888888
+- Hover: background #1A1A1A, icon + text #F5F5F5
+
+Bottom section of sidebar:
+- Separator line
+- User avatar (circle 36px, orange initials bg) + name + role badge
+  Role badge: "مالك" or "موظف" — small pill #1A1A1A border #2A2A2A
+- Logout icon button (door-open icon) #555555, hover #EF4444
+
+TOPBAR CONTENTS:
+- Right side (RTL): Page title "الرئيسية" Cairo Bold 20px #F5F5F5
+- Left side (RTL): 
+  • Notification bell icon #888888, red dot badge (number)
+  • Separator |
+  • Quick action buttons:
+    "＋ اشتراك جديد" — outline button small
+    "＋ عضو جديد" — Primary orange button small (orange glow)
+
+═══════════════════════════════════════════
+MAIN CONTENT AREA (top to bottom)
+═══════════════════════════════════════════
+
+SECTION 1 — KPI Cards Row (3 cards, equal width):
+
+Card 1 — الأعضاء النشطون:
+- Background #111111, border #2A2A2A, border-radius 12px
+- Top-right (RTL): person icon in orange circle (36px)
+- Large number: 40px Cairo Black #FF4D00 (e.g. "١٢٤")
+- Label: "الأعضاء النشطون" 13px #888888
+- Bottom: small green trend arrow + "٨ هذا الشهر" 12px #22C55E
+- Card is clickable — hover: border rgba(255,77,0,0.3),
+  left border (RTL) 2px solid #FF4D00
+
+Card 2 — إيرادات اليوم (OWNER ONLY):
+- Same card structure
+- Large number: "١٬٢٥٠ ج.م" in #FF4D00
+- Icon: money/wallet icon
+- Label: "إيرادات اليوم"
+- For STAFF: entire card is blurred (blur 6px) with overlay:
+  lock icon centered + "متاح للمالك فقط" text #888888
+
+Card 3 — ينتهون قريباً:
+- Same structure, clock icon
+- Number in #F59E0B (amber — warning color)
+- Label: "ينتهون خلال ٧ أيام"
+- Bottom: "عرض الكل ←" link #FF4D00 12px
+
+SECTION 2 — Expiring Subscriptions Table:
+
+Section header row:
+- Right (RTL): "الاشتراكات المنتهية قريباً" H2 #F5F5F5
+- Left (RTL): "عرض الكل" link #FF4D00 13px
+
+Table container: background #111111, border #2A2A2A,
+border-radius 12px, overflow hidden
+
+Table header row: background #1A1A1A, 44px height
+Columns: اسم العضو | الخطة | تاريخ الانتهاء | الأيام المتبقية | إجراء
+Header text: 12px uppercase #555555, right-aligned (RTL)
+
+Table rows (7 rows max), each 56px height:
+- border-bottom 1px solid #1A1A1A
+- Hover: background #1A1A1A + right border 2px #FF4D00
+
+Row content:
+- اسم العضو: avatar circle 32px (orange initials) + name
+  Cairo SemiBold 14px #F5F5F5
+- الخطة: 13px #888888
+- تاريخ الانتهاء: 13px #888888
+- الأيام المتبقية: pill badge —
+  1-3 days: background rgba(239,68,68,0.12) text #EF4444
+  4-7 days: background rgba(245,158,11,0.12) text #F59E0B
+- إجراء: "تجديد سريع" — small orange outline button 32px height
+
+EMPTY STATE for table:
+- Centered inside table area (min-height 200px)
+- Large checkmark icon #22C55E 48px
+- "لا توجد اشتراكات منتهية قريباً" H3 #888888
+- Subtext: "جميع الاشتراكات بخير ✅" 13px #555555
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- No sidebar
+- TopBar: 56px, gym logo centered, hamburger on LEFT (RTL)
+  notification bell on RIGHT (RTL)
+- Hamburger opens RIGHT-side drawer (RTL) with full sidebar menu
+- Bottom navigation bar: 64px, background #0D0D0D,
+  border-top #2A2A2A, 5 icons max
+  Active icon: #FF4D00, inactive: #555555
+  Icons: الرئيسية | الأعضاء | الاشتراكات | المالية | المزيد
+- Content: full width, 16px padding
+- KPI cards: stack vertically (1 per row)
+- Table: becomes scrollable horizontally OR
+  transforms to stacked summary cards
+
+═══════════════════════════════════════════
+LOADING STATE
+═══════════════════════════════════════════
+- KPI cards show skeleton: dark shimmer boxes
+  shimmer: background linear-gradient
+  #1A1A1A → #222222 → #1A1A1A animated
+- Table rows show skeleton lines
+- Skeleton border-radius matches real elements
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Grain texture visible on #080808 background between sections
+- Orange glow on primary buttons creates visual hierarchy
+- Revenue card blur for Staff must be clear but not jarring
+- Sidebar Owner-only items: show grayed with lock icon for Staff
+  (don't hide — show as disabled to educate on features)
+- Arabic numbers preferred in displayed data (١٢٤ not 124)
+- Desktop and Mobile navigation patterns are completely different
+Prompt 5 — /members (قائمة الأعضاء)
+
+Design an Arabic RTL Members List screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4 (Dashboard).
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Display all gym members with search, filter by subscription status,
+and quick access to each member's profile.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+Same overall structure: Sidebar (right RTL) + TopBar + main content.
+
+TopBar shows:
+- Right (RTL): "الأعضاء" page title
+- Left (RTL): "＋ إضافة عضو" Primary orange button with glow
+
+MAIN CONTENT (top to bottom):
+
+1. CONTROLS ROW:
+   Left side (RTL): Search bar — full flex-grow
+   Background #111111, border #2A2A2A, height 44px,
+   border-radius 8px, placeholder "ابحث بالاسم أو رقم الهاتف..."
+   Right icon (RTL): magnifier #555555
+   Focus: orange border + glow
+
+2. FILTER TABS ROW:
+   Pill-shaped tabs: الكل | نشط | منتهي | ملغي | مؤرشف
+   
+   Active tab:
+   - Background #FF4D00, text #000000 Cairo SemiBold 13px
+   - Orange glow: box-shadow 0 0 12px rgba(255,77,0,0.3)
+   
+   Inactive tab:
+   - Background #111111, border 1px solid #2A2A2A
+   - Text #888888 13px
+   - Hover: border #FF4D00 at 30%, text #F5F5F5
+
+3. MEMBERS TABLE:
+   Container: background #111111, border #2A2A2A,
+   border-radius 12px, overflow hidden
+
+   Header row: background #1A1A1A, 44px
+   Columns: الصورة | الاسم | رقم الهاتف | حالة الاشتراك | تاريخ الانتهاء
+   Header text: 11px uppercase #555555
+
+   Body rows: each 64px height
+   - Border-bottom: 1px solid #1A1A1A
+   - Hover: background #1A1A1A, right border (RTL=left) 3px #FF4D00
+   - Full row is clickable
+
+   Row columns:
+   • الصورة: Avatar circle 40px
+     - With photo: circular photo
+     - Without photo: background #FF4D00 at 20%, text #FF4D00
+       showing first letter Cairo Black 16px
+   • الاسم: Cairo SemiBold 14px #F5F5F5 + 12px #555555 join date below
+   • رقم الهاتف: 13px #888888, direction LTR for number
+   • حالة الاشتراك: Status badge (pill) per Design System colors
+     نشط | منتهي | ملغي | منتهي قريباً | بدون اشتراك
+   • تاريخ الانتهاء: 13px #888888, or "—" if no subscription
+
+4. PAGINATION ROW:
+   Centered below table, 56px height
+   - Right/Left arrows (RTL flipped): background #111111
+     border #2A2A2A, 36px square, border-radius 8px
+     Hover: border #FF4D00, icon #FF4D00
+   - Page numbers: each 36px, active: background #FF4D00 text #000
+     inactive: #888888
+   - "عرض ٢٠ من ١٢٤ عضو" — 13px #555555 on right (RTL)
+
+═══════════════════════════════════════════
+STATES TO SHOW
+═══════════════════════════════════════════
+Empty — No Members:
+- Table area: min-height 320px, centered content
+- Icon: dumbbell or person 48px #2A2A2A
+- Title: "لا يوجد أعضاء بعد" H2 #888888
+- Body: "ابدأ بإضافة أول عضو في الجيم" 14px #555555
+- CTA: "＋ إضافة أول عضو" Primary orange button
+
+Empty — No Search Results:
+- Icon: magnifier 48px #2A2A2A
+- Title: "لا توجد نتائج لـ «محمد»" H3 #888888
+- Link: "مسح البحث" #FF4D00 13px
+
+Loading:
+- Skeleton rows: 5 rows, each with:
+  Circle skeleton (avatar) + 2 line skeletons + badge skeleton
+  Shimmer animation on all
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Bottom navigation + TopBar (no sidebar)
+- Controls: Search bar full width, filter tabs scroll horizontally
+- Table TRANSFORMS to stacked Member Cards:
+  Each card: background #111111, border #2A2A2A,
+  border-radius 12px, padding 16px, margin-bottom 8px
+  
+  Card layout:
+  Row 1: Avatar (40px) + Name + Status Badge (right RTL)
+  Row 2: Phone number + Expiry date (muted)
+  Row 3: "عرض الملف" text link right-aligned #FF4D00 13px
+  
+  Card hover: border rgba(255,77,0,0.3)
+  Card tap: subtle orange flash
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Desktop uses data-dense table, Mobile uses scannable cards
+- Filter tabs must scroll on mobile without wrapping
+- Avatar initials background: each member gets consistent
+  color derived from their name (use orange as default)
+- Status badges must be immediately readable at a glance
+- Row hover orange left-border (RTL) creates strong visual cue
+- Pagination controls are RTL-aware (next/prev arrows flipped)
+Prompt 6 — /members/new (إضافة عضو جديد)
+
+Design an Arabic RTL Add New Member screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Register a new gym member with their basic information,
+with option to immediately create a subscription after saving.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + "عضو جديد" page title
+- Left (RTL): "حفظ العضو" Primary orange button
+
+Main content: centered form, max-width 720px, margin auto
+
+FORM STRUCTURE:
+
+TOP SECTION — Avatar Upload:
+Centered horizontally:
+- Large circle 96px diameter, background #1A1A1A,
+  border 2px dashed #2A2A2A
+- Camera icon centered #555555 24px
+- Below circle: "رفع صورة (اختياري)" 12px #555555
+- On hover: border dashes turn #FF4D00, icon turns orange
+- After upload: shows member photo in circle
+  + small orange camera button overlay bottom-right
+
+FORM CARD:
+Background #111111, border #2A2A2A, border-radius 12px,
+padding 32px
+
+Section header inside card:
+"البيانات الأساسية" — H3 #F5F5F5 + thin orange left-border (RTL)
+accent line 3px
+
+Form fields (2-column grid on desktop, 1-column on mobile):
+
+Row 1:
+- الاسم الكامل * (required star in #FF4D00)
+  Full width across both columns
+
+Row 2 (2 columns):
+- رقم الهاتف * | البريد الإلكتروني
+
+Row 3 (2 columns):
+- الرقم القومي | تاريخ الميلاد (date picker)
+
+Row 4:
+- ملاحظات (Textarea, 4 rows height, full width)
+  Placeholder: "أي ملاحظات إضافية عن العضو..."
+
+All inputs: Dark style per Design System
+Required fields: red asterisk * after label
+Labels: 13px #888888 right-aligned (RTL)
+Inputs: background #0D0D0D (slightly darker than card)
+
+CHARACTER COUNT for textarea:
+Bottom-left of textarea: "0 / 500" 11px #555555
+
+FORM ACTIONS ROW (bottom of form):
+- Left (RTL): "رجوع" ghost button
+- Right (RTL): "حفظ العضو" Primary orange button with glow
+
+═══════════════════════════════════════════
+SUCCESS MODAL (shown after successful save)
+═══════════════════════════════════════════
+Overlay: rgba(0,0,0,0.75) backdrop blur 4px
+Modal card: background #111111, border #2A2A2A,
+border-radius 12px, padding 40px, max-width 420px centered
+
+Content:
+- Green checkmark circle 64px: background rgba(34,197,94,0.1),
+  border rgba(34,197,94,0.2), check icon #22C55E
+- Title: "تم حفظ العضو بنجاح!" Cairo Black 22px #F5F5F5
+- Member name: "أحمد محمد" 16px #888888
+- Divider line #2A2A2A
+- Question: "هل تريد إنشاء اشتراك له الآن؟" 15px #F5F5F5
+
+Two buttons full width stacked:
+1. "＋ إنشاء اشتراك الآن" — Primary orange button
+2. "الانتقال لملف العضو" — Ghost button
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+- Default: empty form
+- Validation Error: red border + inline error below field
+  "حقل مطلوب" or "رقم الهاتف يجب أن يكون 11 رقماً"
+  Error text: 12px #EF4444
+- Duplicate phone: specific inline error under phone field
+  "رقم الهاتف مسجل بالفعل لعضو آخر" + link "عرض العضو"
+- Loading (saving): button spinner, form fields disabled
+- Success: modal appears
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Single column form (no 2-col grid)
+- Avatar upload stays centered at top
+- Form fields stack vertically, full width
+- Action buttons: full width, stacked (Save on top, Back below)
+- Success modal: full screen bottom sheet instead of centered modal
+  Slides up from bottom, same content
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Avatar upload area is inviting but not distracting
+- Section header with orange accent line creates clear form sections
+- Darker input background (#0D0D0D) on card (#111111) gives depth
+- Required asterisks must be immediately visible (orange)
+- Success modal should feel rewarding — use the green palette
+- Mobile bottom sheet handles small screens better than modal
+Prompt 7 — /members/[id] (ملف العضو)
+
+Design an Arabic RTL Member Profile screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Show complete member data, current subscription, subscription
+history, with actions: edit, archive, new subscription, renew.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT — 2 COLUMN GRID
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow ← + member name as breadcrumb
+- Left (RTL): action buttons row:
+  "تعديل" ghost button | "أرشفة" danger outline button
+
+LEFT COLUMN (wider — 65%): main content
+RIGHT COLUMN (narrower — 35%): sidebar info
+
+═══════════════════════════════════════════
+RIGHT COLUMN — Member Info Card
+═══════════════════════════════════════════
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+
+Top:
+- Avatar circle 80px centered:
+  Photo or orange initials background
+- Name: Cairo Black 20px #F5F5F5 centered
+- Join date: "عضو منذ يناير ٢٠٢٤" 13px #555555 centered
+
+Divider line #2A2A2A
+
+Info rows (each row):
+Icon (#555555 16px) + Label (#888888 12px) + Value (#F5F5F5 14px)
+- 📞 رقم الهاتف: 010xxxxxxxx
+- 📧 البريد: example@gmail.com
+- 🪪 الرقم القومي: 29xxxxxxxxxx
+- 📝 ملاحظات: (text or "لا توجد ملاحظات" in muted)
+
+Bottom action buttons (full width stacked):
+1. "＋ اشتراك جديد" Primary orange button
+2. "تعديل البيانات" ghost button
+
+═══════════════════════════════════════════
+LEFT COLUMN — Main Content
+═══════════════════════════════════════════
+
+SECTION 1 — Active Subscription Card:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+
+Card header row:
+- Right (RTL): "الاشتراك الحالي" H3 #F5F5F5
+- Left (RTL): Status badge (large pill)
+
+Subscription details grid (2×2):
+- الخطة: "شهري" / "ربع سنوي" / "سنوي"  |  المبلغ: "٣٠٠ ج.م"
+- البداية: "١ يناير ٢٠٢٤"              |  الانتهاء: "٣١ يناير ٢٠٢٤"
+
+Progress section:
+Label: "الأيام المتبقية" + number badge
+Progress bar: full width, 8px height, border-radius 999px
+- Track: #1A1A1A
+- Fill: 
+  >50% remaining: #22C55E (green)
+  20-50%: #F59E0B (amber)
+  <20%: #EF4444 (red)
+- Fill has subtle glow matching its color
+
+Days remaining: large "١٥ يوماً" Cairo Black 32px
+Color matches progress bar color
+
+Action buttons row:
+- "تجديد الاشتراك" Primary orange small button
+- "إلغاء الاشتراك" Danger ghost small button (red border, red text)
+
+NO SUBSCRIPTION STATE:
+- Empty illustration area (min-height 120px)
+- "لا يوجد اشتراك نشط" H3 #888888
+- "＋ إنشاء اشتراك" orange button
+
+ARCHIVED MEMBER BANNER (shown if member is archived):
+Full width banner above everything:
+Background: rgba(239,68,68,0.08), border rgba(239,68,68,0.2),
+border-radius 8px, padding 12px 16px
+Right (RTL): ⚠️ icon #EF4444 + "هذا العضو مؤرشف" #EF4444
+Left (RTL): "إلغاء الأرشفة" text button #F59E0B
+
+SECTION 2 — Subscription History Table:
+Section title: "سجل الاشتراكات" H3 #F5F5F5
+
+Table: background #111111, border #2A2A2A, border-radius 12px
+Columns: الخطة | البداية | الانتهاء | المبلغ | طريقة الدفع | الحالة
+Rows: same dark table style, no clickable (read only)
+Status badges in حالة column
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- 1 column stacked
+- Member info card: horizontal layout
+  Avatar left + name/join date right (in one row)
+  Info rows below
+- Subscription card: full width, same content
+- History table: horizontally scrollable
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Progress bar color change communicates urgency visually
+- Archived state banner must dominate visual attention (red)
+- 2-column desktop layout keeps info scannable without scrolling
+- History table is read-only — no hover effects on rows
+- Orange glow on "تجديد الاشتراك" creates priority hierarchy
+
+⏸️ توقفت هنا.
+
+تم توليد: Prompts 1 → 7 بالأسلوب الجديد.
+
+المتبقي: Prompts 8 → 20 (١٣ برومبت).
+
+قولي "كمّل" وهنكمل الباقي.
+
+كمل الباقي كله مره واحده
+
+Prompt 8 — /members/[id]/edit (تعديل بيانات العضو)
+
+Design an Arabic RTL Edit Member screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Edit existing member data with pre-filled form fields.
+Save button activates only when changes are detected.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + breadcrumb
+  "الأعضاء ← أحمد محمد ← تعديل"
+  Each level: 13px #888888, current: #F5F5F5
+- Left (RTL): "حفظ التعديلات" Primary orange button
+  DISABLED state (gray, no glow) until changes detected
+  ACTIVE state (orange + glow) when form is dirty
+
+Main content: same centered form layout as /members/new
+Max-width 720px, margin auto
+
+AVATAR SECTION:
+Same upload circle BUT shows current member photo
+Bottom-right: small orange camera icon button
+  background #FF4D00, camera icon white, 28px circle
+  Hover: scale 1.1
+"تغيير الصورة" link below: 12px #888888, hover #FF4D00
+
+FORM CARD:
+Identical structure to /members/new
+BUT all fields pre-filled with current data:
+- Input background: #0D0D0D (same dark style)
+- Pre-filled text: #F5F5F5 (looks filled, not placeholder)
+- Modified field: subtle orange left border (RTL)
+  indication that this field was changed
+
+UNSAVED CHANGES INDICATOR:
+Top of form card, full width bar:
+Background rgba(255,77,0,0.06), border-bottom rgba(255,77,0,0.15)
+Padding 10px 16px
+Left (RTL): ● orange dot + "يوجد تغييرات غير محفوظة" 13px #F59E0B
+Right (RTL): "تجاهل التغييرات" text link #555555
+Shown only when form is dirty
+
+FORM ACTIONS ROW:
+- Left (RTL): "رجوع" ghost button
+- Right (RTL): "حفظ التعديلات" Primary orange button
+  (same disabled/active states as TopBar button)
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Loading (fetching member data):
+- Avatar: shimmer circle skeleton
+- All form fields: shimmer skeleton bars
+- Buttons: disabled
+
+Clean (no changes):
+- Save button: background #1A1A1A, text #555555, no glow
+- No unsaved changes bar
+
+Dirty (changes detected):
+- Save button: full orange + glow
+- Unsaved changes bar appears
+- Changed fields: subtle orange left accent
+
+Validation Error:
+- Red border on invalid field
+- Inline error 12px #EF4444 below field
+
+Success:
+- Toast notification slides in from top-right (RTL: top-left)
+- Background #111111, border-left (RTL) 3px solid #22C55E
+- "✅ تم حفظ التعديلات بنجاح" 14px #F5F5F5
+- Auto-dismisses after 3 seconds
+- Then redirects to /members/[id]
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Single column, same as /members/new mobile
+- Unsaved changes bar becomes sticky at bottom
+  above action buttons
+- Action buttons: full width stacked
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Disabled save button prevents accidental saves
+- Unsaved changes bar is a safety net — not alarming
+- Modified field orange accent gives clear visual diff
+- Toast replaces modal for non-blocking feedback
+- Darker input bg (#0D0D0D) on card (#111111) creates depth
+- RTL breadcrumb: arrows point in RTL direction
+Prompt 9 — /subscriptions (قائمة الاشتراكات)
+
+Design an Arabic RTL Subscriptions List screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Display all gym subscriptions with filtering by status,
+with access to each subscription's details.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): "الاشتراكات" page title
+- Left (RTL): "＋ اشتراك جديد" Primary orange button with glow
+
+MAIN CONTENT (top to bottom):
+
+STATS ROW (4 mini stat cards before filter tabs):
+Each mini card: background #111111, border #2A2A2A,
+border-radius 8px, padding 12px 16px, inline-flex
+- النشطة: number + green dot
+- المنتهية: number + red dot
+- الملغاة: number + gray dot
+- تنتهي قريباً: number + amber dot
+Cards are clickable — clicking filters the table below
+
+FILTER TABS ROW:
+Same pill style as /members:
+الكل | نشط | منتهي | ملغي | منتهي قريباً
+
+SUBSCRIPTIONS TABLE:
+Container: background #111111, border #2A2A2A,
+border-radius 12px, overflow hidden
+
+Header: background #1A1A1A, 44px
+Columns: العضو | الخطة | البداية | الانتهاء | المبلغ | الدفع | الحالة
+Header: 11px uppercase #555555
+
+Body rows: 64px height each
+- Border-bottom: 1px solid #1A1A1A
+- Hover: background #1A1A1A + right border (RTL) 3px #FF4D00
+- Full row clickable
+
+Row content:
+- العضو: avatar 32px + name 14px #F5F5F5 + phone 12px #555555
+- الخطة: badge pill — dark bg, white text, plan name
+- البداية: 13px #888888
+- الانتهاء: 13px #888888
+  If expired: text color #EF4444
+  If expiring soon: text color #F59E0B
+- المبلغ: Cairo SemiBold 14px #F5F5F5 + " ج.م"
+- الدفع: icon only — cash icon / phone icon per method
+  Tooltip on hover shows method name
+- الحالة: Status badge per Design System
+
+DAYS REMAINING column (replaces الانتهاء for active subs):
+Small progress bar (60px wide, 4px height) inline
++ "X يوم" text 12px
+Colors match urgency (green/amber/red)
+
+PAGINATION: same style as /members
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Empty (no subscriptions in filter):
+- "لا توجد اشتراكات في هذا التصنيف" H3 #888888
+- Subtext: 13px #555555
+- If "الكل" is empty: show "＋ اشتراك جديد" CTA
+
+Loading: skeleton rows with shimmer
+
+Error: red-tinted error card + retry button
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Stats row: 2×2 grid (2 cards per row)
+- Filter tabs: horizontal scroll
+- Table → Subscription Cards:
+  Each card: background #111111, border #2A2A2A,
+  border-radius 12px, padding 16px
+
+  Card layout:
+  Row 1: Avatar + Name + Status badge (right RTL)
+  Row 2: Plan pill + Amount
+  Row 3: Mini progress bar + days remaining
+  Row 4: Start → End dates (muted)
+  Tap card → subscription detail
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Stats mini cards at top give instant portfolio overview
+- Clicking stat card = instant filter (no separate tab click needed)
+- Payment method as icon saves column space elegantly
+- Inline progress bar in table row is dense but readable
+- Mobile cards prioritize the most actionable info first
+- Orange row hover border creates clear selection feedback
+Prompt 10 — /subscriptions/new (اشتراك جديد)
+
+Design an Arabic RTL New Subscription screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Create a new subscription for an existing member.
+Includes member search, plan selection, dates, payment details.
+Shows confirmation modal before saving, receipt after.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + "اشتراك جديد"
+- Left (RTL): "معاينة وتأكيد" Primary orange button (disabled until
+  all required fields filled)
+
+Main content: centered, max-width 760px, margin auto
+
+STEP INDICATOR (top of content):
+3 steps shown horizontally:
+① اختيار العضو → ② تفاصيل الاشتراك → ③ بيانات الدفع
+Active step: orange circle number + orange label
+Completed step: green checkmark circle + muted label
+Future step: gray circle + gray label
+Connecting lines between circles: #2A2A2A (incomplete) / #22C55E (complete)
+
+═══════════════════════════════════════════
+FORM SECTIONS (all visible on one page, not multi-step)
+═══════════════════════════════════════════
+
+SECTION 1 — اختيار العضو:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+Header: "① اختيار العضو" H3 + orange left accent (RTL)
+
+Member search field:
+- Input with magnifier icon, placeholder "ابحث باسم العضو أو رقم هاتفه"
+- On type: dropdown appears below input
+  background #1A1A1A, border #2A2A2A, border-radius 8px
+  Each result: avatar 32px + name + phone + status badge
+  Hover row: background #222222, orange right border
+  Select → input transforms to selected member display
+
+Selected member display (after selection):
+- Horizontal card inside form:
+  Avatar 48px + Name (H3) + Phone + join date
+  Right (RTL): "تغيير" link #888888
+- If member has ACTIVE subscription: amber warning banner
+  "تنبيه: هذا العضو لديه اشتراك نشط ينتهي في [date]"
+  Background rgba(245,158,11,0.08), border amber, amber icon
+
+SECTION 2 — تفاصيل الاشتراك:
+Card: same style
+
+Plan selection (visual card grid, NOT a dropdown):
+3-4 plan cards in a row:
+Each plan card: background #0D0D0D, border #2A2A2A,
+border-radius 8px, padding 16px, cursor pointer
+- Plan name: Cairo Bold 15px #F5F5F5
+- Duration: 13px #888888 (e.g. "٣٠ يوماً")
+- Price: Cairo Black 24px #FF4D00 + " ج.م"
+
+Selected plan card:
+- Border: 2px solid #FF4D00
+- Background: rgba(255,77,0,0.06)
+- Top-right checkmark badge: small orange circle ✓
+
+Date row (2 columns):
+- تاريخ البداية: DatePicker input
+  On date select → تاريخ الانتهاء auto-calculates
+- تاريخ الانتهاء: Read-only display field
+  Background #080808 (darker = read-only signal)
+  Text: #F5F5F5, small "يُحسب تلقائياً" label 11px #555555
+
+SECTION 3 — بيانات الدفع:
+Card: same style
+
+Two fields in a row:
+- المبلغ المدفوع *: number input + "ج.م" suffix inside input
+  Default prefilled with plan price (editable)
+- طريقة الدفع *: segmented button group (not dropdown)
+  3 buttons side by side:
+  كاش | فوري | انستا-باي
+  Selected: orange background, black text
+  Unselected: #111111, border #2A2A2A, #888888 text
+
+═══════════════════════════════════════════
+CONFIRMATION MODAL
+═══════════════════════════════════════════
+Overlay: rgba(0,0,0,0.8) backdrop blur 6px
+Modal: background #111111, border #2A2A2A,
+border-radius 16px, padding 40px, max-width 480px
+
+Header: "مراجعة الاشتراك" H2 #F5F5F5
+Subtext: "تأكد من البيانات قبل الحفظ" 13px #888888
+
+Summary card (inside modal):
+Background #0D0D0D, border #2A2A2A, border-radius 8px, padding 20px
+Rows:
+- العضو: name + avatar small
+- الخطة: plan name badge
+- المدة: start date → end date
+- المبلغ: Cairo Black 20px #FF4D00 + " ج.م"
+- طريقة الدفع: method icon + name
+
+Divider line #2A2A2A
+
+Action buttons (full width stacked):
+1. "✓ تأكيد وحفظ" Primary orange, 48px, full width, glow
+2. "رجوع للتعديل" Ghost button
+
+═══════════════════════════════════════════
+RECEIPT MODAL (after successful save)
+═══════════════════════════════════════════
+Same overlay
+Modal: white header strip at top (8px orange) for receipt feel
+- "إيصال اشتراك" header + gym logo + date
+- Member name, plan, dates, amount, payment method
+  All in clean rows with #2A2A2A dividers
+- QR code placeholder (64×64 dark square) bottom center
+- Two buttons:
+  "🖨️ طباعة الإيصال" Primary orange
+  "تخطي" Ghost
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+- Incomplete: "معاينة وتأكيد" button disabled (gray)
+- All filled: button activates with orange glow
+- Loading (saving): spinner in confirmation modal button
+- Success: receipt modal appears
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Step indicator collapses to "خطوة ٢ من ٣" text
+- Plan cards: 2×2 grid or horizontal scroll
+- Date row: stacks vertically
+- Payment segmented buttons: full width, stacked
+- Confirmation modal → full-screen bottom sheet
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Visual plan cards beat dropdowns for plan selection clarity
+- Segmented payment buttons remove extra interaction step
+- Auto-calculated end date removes user error possibility
+- Step indicator shows progress without multi-page complexity
+- Confirmation modal is the last safety checkpoint — make it clear
+- Receipt modal has slightly lighter feel (white accent)
+  while staying in dark theme
+Prompt 11 — /subscriptions/[id] (تفاصيل الاشتراك)
+
+Design an Arabic RTL Subscription Detail screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Show full details of one subscription with actions:
+renew, cancel, and print receipt.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + breadcrumb
+  "الاشتراكات ← تفاصيل الاشتراك"
+- Left (RTL): action buttons (conditional per status):
+  Active: "تجديد" orange button + "إلغاء" danger ghost button
+  Expired: "تجديد" orange button only (prominent)
+  Cancelled: no action buttons
+
+MAIN CONTENT — 2 column grid (65% / 35%):
+
+LEFT COLUMN (65%) — Main Detail Card:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 32px
+
+Top section:
+- Status badge (large pill, 14px) right-aligned (RTL)
+- Plan name: Cairo Black 28px #F5F5F5
+- Subscription ID: "#SUB-٢٠٢٤-٠٠١" 12px #555555
+
+Divider line #2A2A2A
+
+Details grid (2×3):
+Each cell: label 11px #555555 uppercase + value 15px #F5F5F5
+- تاريخ البداية | تاريخ الانتهاء
+- المدة          | الأيام المتبقية (colored per urgency)
+- المبلغ المدفوع  | طريقة الدفع
+
+PROGRESS SECTION:
+Full width, padding-top 24px, border-top #2A2A2A
+
+"الوقت المتبقي" label H3 + number badge
+Large progress bar: 12px height, border-radius 999px
+- Track: #1A1A1A
+- Fill: gradient matching urgency
+  Green: linear-gradient(90deg, #22C55E, #4ADE80)
+  Amber: linear-gradient(90deg, #F59E0B, #FCD34D)
+  Red: linear-gradient(90deg, #EF4444, #F87171)
+- Fill has matching color glow: box-shadow 0 0 12px rgba(color,0.3)
+
+Large days display:
+"١٥" — Cairo Black 64px, color matching progress
+"يوماً متبقياً" — 16px #888888
+
+METADATA ROW (bottom of card):
+3 small info chips inline:
+- 👤 "سجّله: أحمد الموظف" 12px #555555
+- 📅 "في: ١ يناير ٢٠٢٤، ١٠:٣٠ ص" 12px #555555
+- 🖨️ "طباعة الإيصال" link button #888888 hover #FF4D00
+
+RIGHT COLUMN (35%) — Member Mini Card:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+
+Content:
+- "بيانات العضو" H3 #F5F5F5 + right border (RTL) orange accent
+- Avatar 64px centered + orange circle if initials
+- Member name Cairo Black 18px centered
+- Phone 13px #888888 centered
+- Join date 12px #555555 centered
+- Divider
+- "عرض ملف العضو الكامل ←" full width ghost button
+  Hover: orange border + orange text
+
+═══════════════════════════════════════════
+CONDITIONAL STATES
+═══════════════════════════════════════════
+ACTIVE subscription:
+- Progress bar: green (if >50%) amber (if <30%) red (if <10%)
+- Both "تجديد" and "إلغاء" buttons visible
+
+EXPIRED subscription:
+- Status badge red "منتهي"
+- Progress bar completely empty (gray track only)
+- Days display: "٠ يوم" in red
+- "تجديد" button prominent orange with glow in TopBar + card
+- "إلغاء" hidden
+
+CANCELLED subscription:
+- Status badge gray "ملغي"
+- Large X icon where progress bar was
+- "تم الإلغاء في [date]" 13px #555555
+- No action buttons
+- Metadata shows who cancelled it
+
+═══════════════════════════════════════════
+RENEW MODAL
+═══════════════════════════════════════════
+Same dark modal overlay
+Modal: background #111111, border #2A2A2A, border-radius 12px,
+padding 32px, max-width 480px
+
+Header: "تجديد الاشتراك" H2 + member name subtitle
+
+Form inside modal (compact):
+- Plan selector (same visual cards but smaller, 2 per row)
+- Start date: pre-filled with day after current end date
+  (editable, DatePicker)
+- End date: auto-calculated (read-only)
+- Amount: pre-filled with plan price
+- Payment method: segmented buttons (كاش | فوري | انستا-باي)
+
+Confirmation summary row:
+"الاشتراك الجديد: من [x] إلى [y] بمبلغ [z] ج.م"
+Background #0D0D0D, border-radius 8px, padding 12px
+
+Buttons:
+1. "✓ تأكيد التجديد" full width orange
+2. "إلغاء" ghost button
+
+═══════════════════════════════════════════
+CANCEL CONFIRM DIALOG
+═══════════════════════════════════════════
+Dark modal, danger styling:
+- Red circle icon: X mark #EF4444
+- Title: "إلغاء الاشتراك" H2 #F5F5F5
+- Warning: "هل أنت متأكد؟ لا يمكن التراجع عن هذا الإجراء"
+  14px #888888
+- Member + plan summary in dark chip
+- Buttons:
+  "نعم، إلغاء الاشتراك" — red background, white text
+  "تراجع" — ghost button
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Single column (right column stacks below left)
+- Member mini card moves to bottom
+- Progress bar section stays prominent
+- Action buttons: sticky bottom bar
+  Orange "تجديد" full width + smaller "إلغاء" below
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Large days number is the hero element of the page
+- Progress bar color system communicates urgency instantly
+- Glowing progress bar fill adds premium feel
+- Cancelled state replaces progress bar with clear X
+- Renew modal is compact — all on one screen, no steps
+- Cancel dialog uses danger styling to prevent accidents
+Prompt 12 — /finance (الملخص المالي)
+
+Design an Arabic RTL Financial Summary screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Show Owner a financial overview: total revenue, expenses,
+net profit with time filter and revenue chart.
+Staff cannot access this page — shown redirect message.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): "المالية" page title
+- Left (RTL): DateRangeFilter — segmented button group:
+  اليوم | هذا الشهر | هذا العام | مخصص
+  Active: orange background black text
+  Inactive: #111111 border #2A2A2A text #888888
+
+MAIN CONTENT (top to bottom):
+
+SECTION 1 — Finance Summary Cards (3 cards row):
+
+Card 1 — إجمالي الإيرادات:
+- Background #111111, border #2A2A2A, border-radius 12px,
+  padding 24px 28px
+- Top: "إجمالي الإيرادات" 13px #888888 + arrow-up icon #22C55E
+- Large amount: Cairo Black 36px #22C55E "١٢٬٥٠٠ ج.م"
+- Bottom: "＋٢٣٪ عن الشهر الماضي" 12px #22C55E
+- Left border (RTL): 3px solid #22C55E
+
+Card 2 — إجمالي المصاريف:
+- Same structure
+- Amount: Cairo Black 36px #EF4444
+- Trend: "−٨٪ عن الشهر الماضي" 12px #EF4444
+- Left border: 3px solid #EF4444
+- Top icon: arrow-down #EF4444
+
+Card 3 — صافي الربح:
+- Amount: positive → #22C55E, negative → #EF4444
+- If positive: left border green
+- If negative: left border red + amount shows "−" prefix
+- Top: scales icon #FF4D00
+- Bottom: "بعد خصم المصاريف" 12px #555555
+
+SECTION 2 — Revenue Chart:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+
+Header row:
+- Right (RTL): "الإيرادات الشهرية" H3 #F5F5F5
+- Left (RTL): toggle tabs "إيرادات | مصاريف | كلاهما"
+  Small pill tabs, same style
+
+Bar chart area (min-height 280px):
+- Background: transparent (card bg shows through)
+- Grid lines: horizontal, 1px solid #1A1A1A
+- Y-axis labels: #555555 12px, right-aligned (RTL)
+- X-axis labels: month names Arabic, 12px #555555
+- Revenue bars: #FF4D00 with orange glow on bar
+  Hover: brighter + tooltip card appears
+  Tooltip: dark card #1A1A1A, border #2A2A2A, rounded 8px
+  Shows: month + amount + count of subscriptions
+- Expense bars (if shown): #EF4444 at 60% opacity
+- Bars have rounded tops: border-radius 4px 4px 0 0
+- Animated on load: bars grow from bottom up
+
+SECTION 3 — Quick Links Row:
+Two cards side by side (50% each):
+
+Card "الإيرادات التفصيلية":
+- Background #111111, border #2A2A2A, border-radius 12px
+- Padding 20px 24px, hover: border rgba(255,77,0,0.3)
+- Left icon (RTL): arrow → orange
+- Icon: receipt #FF4D00 32px
+- Title H3 #F5F5F5, subtitle "عرض كل الاشتراكات المدفوعة" #888888
+
+Card "المصاريف":
+- Same structure, different icon (shopping-bag or minus-circle)
+- Hover same orange border effect
+
+═══════════════════════════════════════════
+STAFF ACCESS DENIED STATE
+═══════════════════════════════════════════
+Full page content replaced with:
+- Centered vertically
+- Lock icon 64px: background rgba(239,68,68,0.1),
+  border rgba(239,68,68,0.2), lock icon #EF4444 32px
+- Title: "هذه الصفحة للمالك فقط" Cairo Black 24px #F5F5F5
+- Body: "لا تملك صلاحية الوصول للتقارير المالية"
+  14px #888888
+- Button: "العودة للرئيسية" ghost button
+
+═══════════════════════════════════════════
+LOADING STATE
+═══════════════════════════════════════════
+- 3 summary cards: skeleton shimmer
+- Chart area: skeleton bars of varying heights with shimmer
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- DateRangeFilter: horizontal scroll pills
+- Summary cards: stack vertically (1 per row)
+- Chart: horizontal scroll container OR
+  simplified sparkline version
+- Quick links: stack vertically
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Color-coded cards (green/red/dynamic) give instant P&L read
+- Animated bars on chart load create premium dashboard feel
+- Orange bars on dark background with glow = signature look
+- Tooltip on bar hover is the detail layer — keep chart clean
+- Staff denied page should be clear but not aggressive
+- Net profit card is the most important — center it visually
+Prompt 13 — /finance/income (الإيرادات)
+
+Design an Arabic RTL Income Details screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Show Owner detailed list of all income (paid subscriptions)
+with time filter and total amount at top.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + "الإيرادات"
+- Left (RTL): DateRangeFilter segmented buttons
+  اليوم | هذا الأسبوع | هذا الشهر | مخصص
+
+MAIN CONTENT:
+
+TOTAL INCOME HERO CARD:
+Full width, background #111111, border #2A2A2A,
+border-radius 12px, padding 28px 32px
+Left border (RTL): 4px solid #22C55E
+
+Layout (horizontal):
+Left side (RTL):
+- "إجمالي الإيرادات" 13px #888888
+- Large amount: Cairo Black 40px #22C55E "١٢٬٥٠٠ ج.م"
+- "خلال الفترة المحددة" 12px #555555
+
+Right side (RTL): 3 mini stat chips inline
+- "٤٢ اشتراك" — gray pill
+- "كاش: ٨٬٠٠٠ ج.م" — dark pill
+- "فوري: ٤٬٥٠٠ ج.م" — dark pill
+
+INCOME TABLE:
+Container: background #111111, border #2A2A2A,
+border-radius 12px, overflow hidden
+
+Header: background #1A1A1A, 44px
+Columns: العضو | الخطة | المبلغ | طريقة الدفع | التاريخ
+Header: 11px uppercase #555555
+
+Body rows: 60px height
+- Border-bottom: 1px solid #1A1A1A
+- Hover: background #1A1A1A + right border (RTL) 2px #22C55E
+  (green instead of orange — income context)
+- Row is clickable → goes to /subscriptions/[id]
+
+Row content:
+- العضو: avatar 32px + name 14px #F5F5F5
+- الخطة: small dark pill with plan name #888888
+- المبلغ: Cairo SemiBold 15px #22C55E + " ج.م"
+  (green for income = money coming in)
+- طريقة الدفع: icon only
+  💵 كاش | 📱 فوري | 💳 انستا-باي
+  Icon color #888888, tooltip on hover
+- التاريخ: date + time 13px #888888
+
+TABLE FOOTER:
+Background #0D0D0D, 48px height, border-top #2A2A2A
+Right (RTL): "إجمالي الصفحة الحالية: ٣٬٢٥٠ ج.م" 13px #888888
+Left (RTL): Pagination controls
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Empty:
+- Receipt icon 48px #2A2A2A
+- "لا توجد إيرادات في هذه الفترة" H3 #888888
+- "جرب تغيير الفترة الزمنية" 13px #555555
+
+Loading: skeleton rows with shimmer
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Total hero card: stacked layout (label top, amount large, chips below)
+- Table → Income Cards:
+  Each card: background #111111, border #2A2A2A, border-radius 12px,
+  padding 16px
+  Row 1: Avatar + Name + Date (right RTL)
+  Row 2: Plan pill + Amount (green, large)
+  Row 3: Payment method icon + name
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Green color theme for income = money in (intuitive)
+- Large hero amount gives immediate satisfaction to owner
+- Row hover green border (not orange) fits income context
+- Payment icons without labels save space elegantly
+- Table footer total gives page-level sum alongside pagination
+- Amount column is the star — give it most visual weight
+Prompt 14 — /finance/expenses (المصاريف)
+
+Design an Arabic RTL Expenses screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Show and add gym expenses — categorized list with total
+and modal for adding new expense entries.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + "المصاريف"
+- Left (RTL): DateRangeFilter + "＋ إضافة مصروف" orange button
+
+MAIN CONTENT:
+
+TOTAL EXPENSES HERO CARD:
+Same structure as income hero but RED theme:
+- Left border (RTL): 4px solid #EF4444
+- Amount: Cairo Black 40px #EF4444
+- Label: "إجمالي المصاريف"
+- Right (RTL): category breakdown chips:
+  "إيجار: ٥٬٠٠٠" | "كهرباء: ١٬٢٠٠" | "رواتب: ٨٬٠٠٠"
+  Dark pills, text #888888
+
+EXPENSES TABLE:
+Container: background #111111, border #2A2A2A, border-radius 12px
+
+Header: background #1A1A1A, 44px
+Columns: التصنيف | الوصف | المبلغ | التاريخ | سجّله
+Header: 11px uppercase #555555
+
+Body rows: 60px
+- Border-bottom: 1px solid #1A1A1A
+- Hover: background #1A1A1A, right border (RTL) 2px #EF4444
+  (red = expense context)
+
+Row content:
+- التصنيف: colored category badge pill
+  إيجار → purple tint
+  كهرباء → yellow tint
+  معدات → blue tint
+  رواتب → pink tint
+  أخرى → gray tint
+  Each: matching color dot + category name
+
+- الوصف: 14px #F5F5F5, max 2 lines with ellipsis
+- المبلغ: Cairo SemiBold 15px #EF4444 + " ج.م" (red = out)
+- التاريخ: 13px #888888
+- سجّله: avatar 24px + name 12px #555555
+
+═══════════════════════════════════════════
+ADD EXPENSE MODAL
+═══════════════════════════════════════════
+Overlay: rgba(0,0,0,0.8) backdrop blur 6px
+Modal: background #111111, border #2A2A2A,
+border-radius 12px, padding 36px, max-width 480px
+
+Header:
+- "＋ إضافة مصروف" H2 #F5F5F5
+- Close X button top-left (RTL)
+
+Form fields:
+
+المبلغ * (full width):
+- Large number input, 56px height
+- Cairo Black 24px for typed amount
+- " ج.م" suffix inside input right side (RTL)
+- Background #0D0D0D
+
+التصنيف * (full width):
+- Visual button grid (2×3):
+  Each category as a card button:
+  Icon + Arabic name, 72px height
+  Selected: orange border + orange icon
+  Unselected: #0D0D0D, border #2A2A2A, gray icon
+
+  Categories with icons:
+  🏠 إيجار | ⚡ كهرباء | 🏋️ معدات
+  👥 رواتب | 🧹 صيانة | 📦 أخرى
+
+التاريخ * (full width):
+- DatePicker, defaults to today
+- Background #0D0D0D
+
+الوصف (full width):
+- Textarea 3 rows
+- Placeholder: "تفاصيل إضافية عن هذا المصروف..."
+- Character count: "0 / 200"
+
+Modal action buttons (full width stacked):
+1. "حفظ المصروف" Primary orange
+2. "إلغاء" Ghost
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Empty:
+- Shopping bag icon 48px #2A2A2A
+- "لا توجد مصاريف مسجلة" H3 #888888
+- "＋ إضافة أول مصروف" orange CTA
+
+Loading: skeleton rows
+
+Success Toast (after adding expense):
+- Slides in from top-right (RTL: top-left)
+- Background #111111, border-left (RTL) 3px #22C55E
+- "✅ تم تسجيل المصروف بنجاح" auto-dismiss 3s
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Hero card: stacked
+- Table → Expense Cards: same card pattern
+  Row 1: Category badge + Amount (red, right RTL)
+  Row 2: Description (truncated)
+  Row 3: Date + Who added it (muted)
+- Add expense modal → full-screen bottom sheet
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Red theme for expenses creates clear income/expense contrast
+- Category badge colors make scanning much faster
+- Visual category selector beats dropdown for speed + clarity
+- Large amount input for expense entry feels intentional
+- Category breakdown chips in hero card = instant expense audit
+- Toast for success keeps user in context (no page change)
+Prompt 15 — /staff (قائمة الموظفين)
+
+Design an Arabic RTL Staff List screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Owner views and manages gym staff members.
+Can add new staff or remove existing ones.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): "الموظفين" page title
+- Left (RTL): "＋ إضافة موظف" Primary orange button with glow
+
+MAIN CONTENT:
+
+STAFF COUNT BANNER:
+Horizontal bar: background #111111, border #2A2A2A,
+border-radius 12px, padding 16px 24px
+Right (RTL): person-group icon #FF4D00 + "٣ موظفين نشطين"
+  Cairo SemiBold 15px #F5F5F5
+Left (RTL): "الحد الأقصى: ١٠ موظفين" 13px #555555
+  Progress mini bar: 3/10 filled orange
+
+STAFF TABLE:
+Container: background #111111, border #2A2A2A,
+border-radius 12px, overflow hidden
+
+Header: background #1A1A1A, 44px
+Columns: الموظف | البريد الإلكتروني | رقم الهاتف | الدور | تاريخ الإضافة | إجراء
+Header: 11px uppercase #555555
+
+Body rows: 72px height (taller for staff — they're important)
+- Border-bottom: 1px solid #1A1A1A
+- Hover: background #1A1A1A
+
+Row content:
+- الموظف: avatar 44px circle (orange initials bg if no photo)
+  + name Cairo SemiBold 15px #F5F5F5
+  + "نشط" green dot 8px + label 12px #22C55E below name
+- البريد الإلكتروني: 13px #888888
+- رقم الهاتف: 13px #888888, LTR direction
+- الدور: "موظف" dark pill badge
+- تاريخ الإضافة: 13px #555555
+- إجراء: "حذف" danger ghost button (32px)
+  Red border + red text
+  Hover: background rgba(239,68,68,0.08)
+
+PENDING INVITATIONS SECTION:
+(Below main table, only if pending invites exist)
+Section title: "دعوات معلقة" H3 #F5F5F5 + amber badge count
+
+Table same structure but rows have:
+- Name: "[إيميل المدعو]" + "في انتظار القبول" amber text 12px
+- Amber status pill instead of green dot
+- "إعادة الإرسال" amber ghost button + "إلغاء الدعوة" gray ghost
+
+═══════════════════════════════════════════
+DELETE CONFIRM DIALOG
+═══════════════════════════════════════════
+Overlay: rgba(0,0,0,0.8)
+Modal: background #111111, border rgba(239,68,68,0.2),
+border-top 3px solid #EF4444, border-radius 12px, padding 32px
+
+Content:
+- Warning icon circle: 56px, red bg, ⚠️ #EF4444
+- Title: "حذف الموظف" H2 #F5F5F5
+- Body: "هل أنت متأكد من حذف [اسم الموظف]؟
+  لن يتمكن من الوصول للنظام بعد ذلك."
+  14px #888888
+
+Staff mini card (inside dialog):
+Avatar + name + email — dark background chip
+Shows WHO is being deleted
+
+Buttons:
+1. "نعم، احذف الموظف" — red background white text
+2. "تراجع" — ghost button
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Empty (no staff added):
+- People icon 48px #2A2A2A
+- "لم يتم إضافة موظفين بعد" H3 #888888
+- "＋ إضافة أول موظف" orange CTA
+
+Loading: skeleton rows (3 rows with avatar + lines)
+
+After delete: row smoothly removes with fade animation
++ Success toast green "تم حذف الموظف بنجاح"
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Staff table → Staff Cards:
+  Each card: background #111111, border #2A2A2A, border-radius 12px
+  Row 1: Avatar (48px) + Name + green dot "نشط"
+  Row 2: Email (truncated)
+  Row 3: Phone + Join date
+  Bottom: "حذف الموظف" danger text button right-aligned (RTL)
+- Count banner stays as horizontal card
+- Pending section same card treatment
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Larger row height for staff = they are individual people
+  (not just data) — give them more visual dignity
+- Green "نشط" dot reassures owner staff accounts are active
+- Pending invitations section is secondary — visually
+  subordinate to active staff
+- Staff count progress bar subtly shows capacity awareness
+- Delete dialog must feel serious — red border on modal top
+- Avoid showing "حذف" button prominently — tuck it in the row
+Prompt 16 — /staff/new (إضافة موظف)
+
+Design an Arabic RTL Add Staff screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Owner adds a new staff member by entering their details
+and sending them an invitation email to set their password.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): back arrow + "إضافة موظف"
+- Left (RTL): "إرسال الدعوة" Primary orange button with glow
+
+Main content: centered card, max-width 600px
+
+HOW IT WORKS BANNER:
+Full width, background rgba(255,77,0,0.06),
+border 1px solid rgba(255,77,0,0.15), border-radius 12px,
+padding 20px 24px, margin-bottom 24px
+
+Layout horizontal:
+Orange info icon (circle 36px) + text block:
+Title: "كيف يعمل النظام؟" Cairo SemiBold 14px #F5F5F5
+Body: "ستصله دعوة على بريده الإلكتروني ليضبط كلمة مروره
+ويتمكن من الدخول للنظام كموظف."
+13px #888888
+
+FORM CARD:
+Background #111111, border #2A2A2A, border-radius 12px,
+padding 32px
+
+Section header: "بيانات الموظف الجديد" H3 #F5F5F5
++ orange left accent line (RTL)
+
+Form fields (all full width, stacked):
+
+الاسم الكامل *:
+Standard dark input, label above
+
+البريد الإلكتروني *:
+Standard dark input, envelope icon right (RTL)
+Note below field: "سيُرسل الرابط على هذا البريد"
+12px #555555
+
+رقم الهاتف *:
+Standard dark input, phone icon right (RTL)
+
+ROLE DISPLAY (not selectable — always Staff):
+Static display row: background #0D0D0D, border #2A2A2A,
+border-radius 8px, padding 12px 16px
+Right (RTL): "الدور: موظف" Cairo SemiBold 14px #F5F5F5
+Left (RTL): lock icon #555555 + "ثابت" 12px #555555
+This communicates role is fixed (not editable)
+
+FORM ACTIONS:
+Same card bottom:
+- Left (RTL): "رجوع" ghost button
+- Right (RTL): "إرسال الدعوة" Primary orange button
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Default: empty form
+
+Loading (sending):
+- Button shows spinner + "جارٍ الإرسال..."
+- Form fields disabled
+
+Success:
+Full card content REPLACED by success state:
+- Green checkmark circle 64px centered
+- "تم إرسال الدعوة!" Cairo Black 24px #F5F5F5 centered
+- Email shown: "تم إرسال رابط التفعيل إلى:"
+  Email address in orange pill
+- "سيتمكن الموظف من الدخول بعد تفعيل حسابه"
+  13px #888888 centered
+- Two buttons:
+  "إضافة موظف آخر" orange button
+  "العودة لقائمة الموظفين" ghost button
+
+Error — duplicate email:
+Inline error below email field:
+"هذا البريد الإلكتروني مسجل بالفعل في النظام"
+12px #EF4444 + link "عرض الحساب الموجود" #888888
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- How-it-works banner: stacks vertically (icon top, text below)
+- Form card: full width, 16px padding
+- Form fields: full width
+- Action buttons: full width stacked
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- "How it works" banner proactively answers the owner's question
+- Role locked display prevents confusion about permissions
+- Success state replaces form (not modal) — cleaner for this flow
+- Showing the email in orange pill confirms which email was used
+- "إضافة موظف آخر" in success state reduces friction for bulk adds
+Prompt 17 — /settings (إعدادات الجيم)
+
+Design an Arabic RTL Gym Settings screen for a gym management system.
+Apply the FORGE-inspired dark Design System from Prompt 0.
+Use the same Sidebar + TopBar layout from Prompt 4.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Owner edits gym identity information (name, logo, contact details)
+that appears throughout the system and on receipts.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): "الإعدادات" page title
+- Left (RTL): "حفظ التعديلات" Primary orange button
+  DISABLED until changes detected (gray, no glow)
+  ACTIVE when dirty (orange + glow)
+
+SETTINGS NAVIGATION (sub-tabs):
+Horizontal tabs below TopBar content area:
+إعدادات الجيم | خطط الاشتراك | التنبيهات
+
+Active tab: orange bottom border 2px + orange text #FF4D00
+Inactive: #888888, hover #F5F5F5
+
+Current page: "إعدادات الجيم" is active
+
+MAIN CONTENT: max-width 760px, margin auto
+
+SECTION 1 — هوية الجيم:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 32px
+Header: "هوية الجيم" H3 + orange left accent (RTL)
+
+LOGO UPLOAD AREA:
+Horizontal layout (desktop):
+Left (RTL): current logo display
+  Square 120×120, background #0D0D0D,
+  border 2px dashed #2A2A2A, border-radius 12px
+  If no logo: dumbbell icon #555555 + "لا يوجد شعار" 12px #555555
+  If has logo: shows image with overlay on hover:
+    Dark overlay + "تغيير" white text + camera icon
+
+Right (RTL): upload instructions
+  Title: "شعار الجيم" Cairo SemiBold 14px #F5F5F5
+  Body: "يظهر في الإيصالات وأعلى الصفحات" 13px #888888
+  Accepted: "PNG, JPG — حد أقصى ٢ ميغابايت" 12px #555555
+  Upload button: ghost button "اختيار ملف"
+  Remove button: danger ghost "حذف الشعار" (if logo exists)
+
+FORM FIELDS (below logo section):
+2-column grid:
+
+Row 1 (full width):
+اسم الجيم * — text input
+
+Row 2 (2 columns):
+رقم التواصل * | البريد الإلكتروني للتواصل
+
+Row 3 (full width):
+العنوان — text input, optional
+
+RECEIPT PREVIEW (bottom of card):
+Label: "معاينة الإيصال" H3 #F5F5F5
+Mini receipt mockup: background #F8F8F8 (light!),
+border-radius 8px, padding 16px
+(This is intentionally light to simulate printed receipt paper)
+Shows: gym logo placeholder + name + address + contact
+in small font — preview of how it looks on receipts
+Border-radius 8px
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Loading:
+- Logo area: shimmer skeleton
+- All form fields: shimmer lines
+- Save button: disabled
+
+Clean (no changes):
+- Save button: gray, no glow
+- No indicator bar
+
+Dirty (changes detected):
+- Unsaved changes bar at top of content:
+  Same orange subtle bar as /members/[id]/edit
+- Save button: full orange + glow
+
+Success:
+- Toast: "✅ تم حفظ إعدادات الجيم بنجاح" green border
+- Receipt preview updates instantly
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Sub-tabs: horizontal scroll
+- Logo section: stacked (logo above, instructions below)
+- Form fields: single column
+- Receipt preview: full width
+- Save button: sticky bottom bar full width
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Receipt preview (light background) creates visual contrast
+  and gives owner instant value confirmation
+- Logo upload as a prominent visual element
+  (not hidden in a file input)
+- Sub-tabs navigation links settings sections cleanly
+- Disabled save until dirty prevents unnecessary API calls
+- Logo hover overlay is discoverable without being intrusive
+Prompt 18 — /settings/plans (خطط الاشتراك)
+
+Design an Arabic RTL Subscription Plans settings screen for a gym
+management system. Apply the FORGE-inspired dark Design System
+from Prompt 0. Use same Sidebar + TopBar + settings sub-tabs from
+Prompt 17. Active sub-tab: "خطط الاشتراك"
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Owner creates and edits subscription plans
+(name, duration in days, price, description).
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+TopBar:
+- Right (RTL): "الإعدادات" + sub-tabs below
+- Left (RTL): "＋ خطة جديدة" Primary orange button
+
+MAIN CONTENT:
+
+PLANS OVERVIEW BANNER:
+Background rgba(255,77,0,0.06), border rgba(255,77,0,0.15),
+border-radius 12px, padding 20px 24px
+"لديك ٣ خطط اشتراك نشطة — تُعرض على الموظفين عند إنشاء اشتراك جديد"
+13px #888888 + info icon #FF4D00
+
+PLANS GRID (visual cards — not a table):
+3-column grid (desktop), each plan as a card:
+
+Plan Card: background #111111, border #2A2A2A,
+border-radius 12px, padding 24px
+Hover: border rgba(255,77,0,0.3), translateY(-2px)
+
+Card structure (top to bottom):
+- Plan icon (flame/bolt/star) in orange circle 40px
+  Each plan gets a different icon to differentiate
+- Plan name: Cairo Black 20px #F5F5F5
+- Duration chip: "٣٠ يوماً" — dark pill #888888
+- Divider line #2A2A2A
+- Price display: Cairo Black 36px #FF4D00 + " ج.م"
+  Orange glow subtle: text-shadow 0 0 20px rgba(255,77,0,0.3)
+- Description: 13px #888888, 2 lines max, ellipsis
+- Divider line #2A2A2A
+- Actions row:
+  "تعديل" ghost button small + pencil icon
+  Usage count: "مُستخدمة في ٢٤ اشتراك" 12px #555555
+
+POPULAR PLAN BADGE (optional):
+If plan is used most frequently:
+Top-left (RTL: top-right) corner ribbon:
+Small orange badge "الأكثر شيوعاً" 10px black text
+
+═══════════════════════════════════════════
+ADD / EDIT PLAN MODAL
+═══════════════════════════════════════════
+Overlay: rgba(0,0,0,0.8) backdrop blur
+Modal: background #111111, border #2A2A2A,
+border-radius 12px, padding 36px, max-width 500px
+
+Header:
+- Add: "＋ خطة اشتراك جديدة" H2
+- Edit: "تعديل: [اسم الخطة]" H2
+Close X top-left (RTL)
+
+Form fields:
+
+اسم الخطة * (full width):
+Input + live preview updates plan name in PREVIEW below
+
+المدة (بالأيام) * (full width):
+Number input with stepper buttons (−/＋):
+Below: auto-converts "٣٠ يوماً = شهر واحد تقريباً"
+Small helper text 12px #555555 — human readable duration
+
+السعر * (full width):
+Large number input (56px height, Cairo Black 24px)
++ "ج.م" suffix inside
+
+الوصف (full width):
+Textarea 3 rows, optional
+"وصف مختصر يظهر للموظفين عند اختيار الخطة"
+
+LIVE PREVIEW MINI CARD:
+Below form, above buttons:
+Label: "معاينة الخطة" 12px #555555
+Mini plan card (same design as main grid cards)
+Updates in real-time as owner types
+Border: 2px solid rgba(255,77,0,0.2) to indicate it's a preview
+
+Modal buttons:
+1. Add: "إضافة الخطة" Primary orange
+   Edit: "حفظ التعديلات" Primary orange
+2. "إلغاء" Ghost
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Empty (no plans):
+- Flame icon 48px #2A2A2A
+- "لا توجد خطط اشتراك بعد" H3 #888888
+- "＋ أضف أول خطة" orange CTA
+
+After add/edit: success toast + grid updates
+
+Validation errors (inside modal):
+- Inline errors below each invalid field
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Plans grid: 1 column (full width cards)
+- Modal: full-screen bottom sheet
+- Cards same structure, slightly more compact
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Plan cards (not table rows) feel like products = owner mindset
+- Live preview in modal removes uncertainty ("will it look right?")
+- Orange price with text-shadow glow = premium visual treatment
+- Duration human-readable converter helps non-technical owners
+- Usage count on each card shows which plans are popular
+- "الأكثر شيوعاً" badge adds helpful context
+Prompt 19 — /settings/notifications (إعدادات التنبيهات)
+
+Design an Arabic RTL Notification Settings screen for a gym
+management system. Apply the FORGE-inspired dark Design System
+from Prompt 0. Use same Sidebar + TopBar + settings sub-tabs from
+Prompt 17. Active sub-tab: "التنبيهات"
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Owner controls when and how automatic expiry notification
+emails are sent to members.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+Main content: centered, max-width 700px
+
+MASTER TOGGLE CARD:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 28px 32px
+Horizontal layout:
+
+Right (RTL):
+- Bell icon in orange circle 44px
+- "التنبيهات التلقائية" Cairo Black 18px #F5F5F5
+- "أرسل تنبيهات تلقائية للأعضاء عند اقتراب انتهاء اشتراكاتهم"
+  13px #888888
+
+Left (RTL):
+- Large toggle switch:
+  ON: orange pill with white circle — glow: 0 0 12px rgba(255,77,0,0.4)
+  OFF: #2A2A2A pill with gray circle — no glow
+
+NOTIFICATION RULES SECTION:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 28px 32px
+
+Header: "قواعد الإرسال" H3 #F5F5F5 + orange accent
+Subtext: "حدد متى يتلقى الأعضاء التنبيهات قبل انتهاء اشتراكاتهم"
+13px #888888
+
+WHEN MASTER TOGGLE IS OFF:
+This entire card has:
+- Opacity 0.4
+- Cursor not-allowed on all children
+- Overlay: rgba(0,0,0,0.3)
+- Label: "فعّل التنبيهات أولاً" centered muted
+
+Notification Rule Rows (2 rows — one per reminder):
+Each row: horizontal card inside card
+Background #0D0D0D, border-radius 8px, padding 16px 20px,
+margin-bottom 12px
+
+Row layout:
+Right (RTL):
+- Bell icon #FF4D00 20px
+- "قبل [X] أيام من الانتهاء" — Cairo SemiBold 14px #F5F5F5
+  Where [X] is the editable number
+
+Left (RTL):
+- Number stepper: "−" button + number display + "＋" button
+  Number: Cairo Black 28px #FF4D00
+  Stepper buttons: 32px square, background #1A1A1A, border #2A2A2A
+  Min: 1, Max: 30
+- Enable/disable toggle for this specific rule
+  Small toggle, same style as master toggle
+
+PREVIEW TIMELINE (below rules):
+Card: background rgba(255,77,0,0.04), border rgba(255,77,0,0.1),
+border-radius 12px, padding 24px
+
+Title: "معاينة — متى يتلقى العضو التنبيهات" 13px #888888
+
+Visual timeline (horizontal):
+Start: "بداية الاشتراك" circle (green)
+↓ ... timeline line
+"تنبيه ٧ أيام" circle (amber) — positioned proportionally
+"تنبيه ٣ أيام" circle (orange)
+End: "انتهاء الاشتراك" circle (red)
+
+Timeline line: #2A2A2A with colored dots at reminder points
+Each dot: 12px circle with outer ring, matching urgency color
+Date labels below each dot: "مثال: ٢٤ يناير" 11px #555555
+
+EMAIL TEMPLATE PREVIEW:
+Card: background #111111, border #2A2A2A, border-radius 12px,
+padding 24px
+
+Header: "نموذج البريد الإلكتروني المرسل" H3 #F5F5F5
+Preview area: light background #F8F8F8, border-radius 8px,
+padding 20px (simulates email)
+
+Mini email mockup (not real email — visual representation):
+- Gym logo placeholder (small)
+- Subject line: "اشتراكك ينتهي خلال ٧ أيام" — bold dark
+- Body text preview: dark body text on light bg
+- Orange CTA button mockup: "تواصل مع الجيم"
+Small label below: "هذا مثال تقريبي للبريد المرسل"
+12px #555555 centered
+
+SAVE BUTTON:
+Full width, outside cards, sticky bottom or inline
+"حفظ إعدادات التنبيهات" Primary orange button, 48px
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Toggle OFF:
+- Rules section greyed out (opacity 0.4, no-interact)
+- Preview timeline disappears or shows "معطّل"
+- Email preview: "التنبيهات معطّلة" overlay
+
+Toggle ON + Rules active:
+- All sections fully interactive
+- Timeline updates as numbers change
+
+Saving: button spinner
+Success: toast "✅ تم حفظ إعدادات التنبيهات"
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+- Master toggle card: stacked (text top, toggle below centered)
+- Rules section: full width, steppers large for touch
+- Timeline: vertical instead of horizontal
+- Email preview: horizontally scrollable
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Master toggle is the hero element — make it unmissable
+- Disabled state on rules when OFF = prevents confusion
+- Timeline visualization is the "aha" moment for owners
+- Email preview builds confidence that system works properly
+- Number steppers are better than inputs for 1-30 range
+- Orange glow on active toggle = system is "alive" feeling
+Prompt 20 — /my-subscription (بورتال العضو)
+
+Design an Arabic RTL Member Portal screen for a gym management
+system. Apply the FORGE-inspired dark Design System from Prompt 0.
+
+NOTE: This screen has NO sidebar and NO standard TopBar.
+It is a standalone portal for gym members only.
+
+═══════════════════════════════════════════
+SCREEN PURPOSE
+═══════════════════════════════════════════
+Members view their current subscription status, days remaining,
+and history of past subscriptions. Read-only portal.
+
+═══════════════════════════════════════════
+DESKTOP LAYOUT
+═══════════════════════════════════════════
+MEMBER TOPBAR (custom — different from staff/owner TopBar):
+Full width, 64px height, background #0D0D0D,
+border-bottom 1px solid #2A2A2A
+
+Right (RTL):
+- Gym logo small (24px) + gym name Cairo SemiBold 16px #F5F5F5
+
+Left (RTL):
+- Member avatar circle 36px + "مرحباً، [اسم العضو]" 14px #888888
+- Separator
+- Logout icon button (door-open) #555555 hover #EF4444
+
+MAIN CONTENT:
+Max-width 800px, margin auto, padding 40px 24px
+Page background: #080808 + grain texture
+Subtle orange glow orb: top-center radial
+rgba(255,77,0,0.08) 600px diameter
+
+MEMBER IDENTITY SECTION:
+Card: background #111111, border #2A2A2A, border-radius 16px,
+padding 32px
+Horizontal layout (desktop):
+
+Left section (avatar + name):
+- Avatar circle 80px: photo or orange initials bg
+- Member name: Cairo Black 22px #F5F5F5
+- "عضو منذ [date]" 13px #555555
+
+Right section (quick info chips):
+3 small chips: rounded, background #0D0D0D, border #2A2A2A,
+padding 8px 16px
+- 📞 [phone number]
+- 📧 [email]
+- 🆔 [national ID masked: 29*******]
+
+SUBSCRIPTION TABS:
+Pill tabs: "اشتراكي الحالي" | "الاشتراكات السابقة"
+Active: orange background black text
+Inactive: dark border gray text
+
+TAB 1 — الاشتراك الحالي:
+
+ACTIVE SUBSCRIPTION HERO CARD:
+Card: background #111111, border-radius 16px, padding 32px
+Top: left border (RTL) 4px solid matching status color
+
+Top row:
+- Right (RTL): plan name Cairo Black 24px #F5F5F5
+- Left (RTL): Status badge (large, 16px)
+
+Dates row (2 columns):
+"من: [date]" | "إلى: [date]"
+Label 11px #555555, value 15px #F5F5F5
+
+DAYS REMAINING SECTION (hero of the card):
+Centered, large treatment:
+
+Progress ring (circular progress):
+Outer ring: 160px diameter, stroke #1A1A1A width 10px
+Inner fill: stroke color matches urgency:
+  >50%: #22C55E animated fill
+  20-50%: #F59E0B
+  <10%: #EF4444
+Glow: filter drop-shadow matching color
+
+Center of ring:
+- Large number: Cairo Black 56px, color matches ring
+- "يوم" 14px #888888 below number
+- "متبقٍ" 12px #555555 below
+
+Below ring:
+Date text: "ينتهي في [full date]" 13px #888888 centered
+
+RENEWAL ALERT (shown when expired or ≤7 days):
+Card inside card: 
+>7 days remaining: hidden
+≤7 days:
+  Background rgba(245,158,11,0.08), border amber,
+  border-radius 8px, padding 16px
+  "⚠️ اشتراكك ينتهي قريباً!" amber text + date
+  Body: "تواصل مع الاستقبال لتجديد اشتراكك"
+  Phone number: Cairo SemiBold 18px #FF4D00 (clickable tel: link)
+
+Expired:
+  Background rgba(239,68,68,0.08), border red,
+  "❌ انتهى اشتراكك" red title
+  Same renewal message + phone
+
+NO SUBSCRIPTION STATE:
+- Lock icon 48px #2A2A2A
+- "لا يوجد اشتراك نشط حالياً" H3 #888888
+- "تواصل مع الاستقبال" 14px #888888
+- Phone chip: orange border, #FF4D00 phone number
+
+TAB 2 — الاشتراكات السابقة:
+
+Table card: background #111111, border #2A2A2A,
+border-radius 12px, overflow hidden
+
+Header: background #1A1A1A, 44px
+Columns: الخطة | من | إلى | المبلغ | طريقة الدفع | الحالة
+Header: 11px uppercase #555555
+
+Body rows: 56px
+- Read only — no hover effects (member can't click)
+- Even rows: background #111111
+- Odd rows: background #0F0F0F
+
+Row content:
+- الخطة: plan name 14px #F5F5F5
+- من / إلى: dates 13px #888888
+- المبلغ: 14px #F5F5F5 + " ج.م"
+- طريقة الدفع: icon #555555
+- الحالة: status badge
+
+EMPTY HISTORY:
+- "لا توجد اشتراكات سابقة" centered, muted
+
+═══════════════════════════════════════════
+MOBILE LAYOUT
+═══════════════════════════════════════════
+MOBILE TOPBAR:
+- Full width, gym logo right (RTL), logout icon left (RTL)
+- Member name below logo: smaller, centered
+
+Member identity card:
+- Stacked: avatar centered top
+- Name centered
+- Info chips stack vertically or 2×2 grid
+
+Tabs: full width, each tab 50%
+
+Active subscription card:
+- Progress ring stays centered, slightly smaller (130px)
+- Days number prominent
+- Dates stack below ring
+- Renewal alert full width
+
+History table → Past Subscription Cards:
+Each card: background #111111, border #2A2A2A, border-radius 12px,
+padding 16px
+Row 1: Plan name + Status badge (right RTL)
+Row 2: Date range (from → to)
+Row 3: Amount + Payment method
+
+═══════════════════════════════════════════
+STATES
+═══════════════════════════════════════════
+Loading:
+- Identity card: shimmer skeleton
+- Progress ring: gray ring, no fill, skeleton center
+- Table: shimmer rows
+
+Active + healthy (>50% remaining): green ring, calm UI
+
+Active + warning (≤7 days): amber ring + amber alert banner
+
+Expired: red ring + red alert banner — most urgent state
+
+No subscription: lock state (described above)
+
+═══════════════════════════════════════════
+DESIGN NOTES
+═══════════════════════════════════════════
+- Circular progress ring > linear bar for single metric focus
+- Member portal has NO sidebar — it's a simple consumer view
+- The ring + large number IS the entire hero of the screen
+- Phone number is the only CTA — make it unmissable (orange)
+- Past subscriptions table is read-only — no hover affordances
+- Grain texture + glow orb maintains brand consistency
+  even in this simplified view
+- Mobile is the PRIMARY usage device for members — design mobile
+  first, then expand to desktop
+- National ID is masked for privacy — partial display only
+
+⏸️ توقفت هنا.
+
+✅ اكتملت كل البرومبتات — Prompt 0 → Prompt 20 (٢١ برومبت)
+
+ملخص ما تم توليده:
+
+#	الشاشة
+0	Design System (FORGE Dark)
+1	/login
+2	/forgot-password
+3	/reset-password
+4	/dashboard
+5	/members
+6	/members/new
+7	/members/[id]
+8	/members/[id]/edit
+9	/subscriptions
+10	/subscriptions/new
+11	/subscriptions/[id]
+12	/finance
+13	/finance/income
+14	/finance/expenses
+15	/staff
+16	/staff/new
+17	/settings
+18	/settings/plans
+19	/settings/notifications
+20	/my-subscription
+
+كل برومبت مستقل وجاهز للّصق في Google Stitch مباشرةً. قولي لو عندك أي تعديل على أي برومبت.
